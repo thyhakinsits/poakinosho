@@ -1034,7 +1034,6 @@ img {
   }
 }
 
-
 .marquee-group li i {
   font-size: 26px;
 }
@@ -1099,26 +1098,17 @@ img {
   50% { opacity: 0; }
 }
 
-.js .hero-after {
-  opacity: 0;
-  transform: translateY(16px);
-}
-.js .main-section.hero-done .hero-after {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.js .main-section.hero-done .main-section-btn {
-  transition-delay: 0.15s;
-}
-
 .js img.sk:not(.is-loaded):not(.is-failed) {
   background: linear-gradient(100deg, #ececec 30%, #f8f8f8 50%, #ececec 70%);
   background-size: 220% 100%;
   animation: shimmer 1.4s linear infinite;
   color: transparent;
+  object-fit: none;
+  object-position: -99999px 0;
 }
 .js .portrait img.sk:not(.is-loaded):not(.is-failed) {
+  display: block;
+  align-self: flex-start;
   aspect-ratio: 4 / 5;
   height: auto;
 }
@@ -1137,8 +1127,7 @@ img.sk.is-failed {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal,
-  .js .hero-after {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

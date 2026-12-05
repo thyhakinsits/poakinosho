@@ -45,11 +45,11 @@
   <main>
 
     <section id="home" class="main-section">
-      <h1 data-type="hero">HTML / CSS DEVELOPER</h1>
-      <h2 data-type="hero">Structured code. <br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
-      <p class="hero-after">Building responsive, semantic, and pixel-accurate <br> web interfaces from existing designs.</p>
+      <h1 data-type>HTML / CSS DEVELOPER</h1>
+      <h2>Structured code. <br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
+      <p>Building responsive, semantic, and pixel-accurate <br> web interfaces from existing designs.</p>
 
-      <div class="main-section-btn hero-after">
+      <div class="main-section-btn">
         <a href="#projects" class="view-project">View Projects <i class="fa-solid fa-arrow-right"></i></a>
         <a href="#contact" class="get-in-touch">Get in Touch <i class="fa-solid fa-circle-arrow-down"></i></a>
       </div>
@@ -116,7 +116,7 @@
 
         <div class="right-side reveal" style="--d:0.12s">
           <h3>WHO'S BEHIND THE CODE</h3>
-          <h2 class="name" data-type="view">Precious Akinosho</h2>
+          <h2 class="name" data-type>Precious Akinosho</h2>
           <h5>HTML / CSS DEVELOPER</h5>
           <p>Translating visual designs into clean, semantic HTML <br> and responsive CSS built for structural clarity,
             accurate <br> spacing, and reliable performance across every screen</p>
@@ -239,6 +239,7 @@
   <script>
     (function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasObserver = 'IntersectionObserver' in window;
       var toggle = document.getElementById('nav-toggle');
 
       document.querySelectorAll('.main-nav a').forEach(function (link) {
@@ -248,18 +249,31 @@
       });
 
       document.querySelectorAll('img.sk').forEach(function (img) {
-        function done() { img.classList.add('is-loaded'); }
-        function failed() { img.classList.add('is-failed'); }
-        if (img.complete) {
-          if (img.naturalWidth) { done(); } else { failed(); }
-        } else {
-          img.addEventListener('load', done);
-          img.addEventListener('error', failed);
+        var state = {
+          waited: false,
+          result: img.complete ? (img.naturalWidth ? 'is-loaded' : 'is-failed') : null
+        };
+        function finish() {
+          if (state.waited && state.result) { img.classList.add(state.result); }
         }
+        img.addEventListener('load', function () { state.result = 'is-loaded'; finish(); });
+        img.addEventListener('error', function () { state.result = 'is-failed'; finish(); });
+        if (reduce || !hasObserver) {
+          state.waited = true;
+          finish();
+          return;
+        }
+        var seen = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            seen.disconnect();
+            setTimeout(function () { state.waited = true; finish(); }, 800);
+          }
+        });
+        seen.observe(img);
       });
 
       var reveals = document.querySelectorAll('.reveal');
-      if (reduce || !('IntersectionObserver' in window)) {
+      if (reduce || !hasObserver) {
         reveals.forEach(function (el) { el.classList.add('is-visible'); });
       } else {
         var io = new IntersectionObserver(function (entries) {
@@ -306,70 +320,107 @@
         return chars;
       }
 
-      function type(el, speed, keepCaret) {
-        return new Promise(function (resolve) {
-          if (reduce) {
-            el.classList.add('type-ready');
-            resolve();
-            return;
+      function makeLoop(el) {
+        var chars = split(el);
+        var caret = document.createElement('span');
+        caret.className = 'type-caret';
+        var index = 0;
+        var direction = 1;
+        var timer = null;
+        var active = false;
+
+        function place() {
+          if (index < chars.length) {
+            chars[index].parentNode.insertBefore(caret, chars[index]);
+          } else {
+            chars[chars.length - 1].parentNode.appendChild(caret);
           }
-          var chars = split(el);
-          var caret = document.createElement('span');
-          caret.className = 'type-caret';
-          var i = 0;
-          el.classList.add('type-ready');
-          if (!chars.length) { resolve(); return; }
-          chars[0].parentNode.insertBefore(caret, chars[0]);
-          function step() {
-            chars[i].classList.add('on');
-            i++;
-            if (i < chars.length) {
-              chars[i].parentNode.insertBefore(caret, chars[i]);
-              setTimeout(step, speed);
+        }
+
+        function tick() {
+          if (!active) { return; }
+          if (direction === 1) {
+            if (index < chars.length) {
+              chars[index].classList.add('on');
+              index++;
+              place();
+              timer = setTimeout(tick, 90);
             } else {
-              chars[i - 1].parentNode.appendChild(caret);
-              if (keepCaret) {
-                setTimeout(function () { caret.remove(); }, 2200);
-              } else {
-                caret.remove();
-              }
-              resolve();
+              direction = -1;
+              timer = setTimeout(tick, 2200);
+            }
+          } else {
+            if (index > 0) {
+              index--;
+              chars[index].classList.remove('on');
+              place();
+              timer = setTimeout(tick, 45);
+            } else {
+              direction = 1;
+              timer = setTimeout(tick, 600);
             }
           }
-          setTimeout(step, speed);
-        });
+        }
+
+        place();
+        el.classList.add('type-ready');
+
+        return {
+          start: function () {
+            if (active) { return; }
+            active = true;
+            timer = setTimeout(tick, 200);
+          },
+          stop: function () {
+            active = false;
+            clearTimeout(timer);
+          }
+        };
       }
 
-      var hero = document.querySelector('.main-section');
-      var heroText = Array.prototype.slice.call(hero.querySelectorAll('[data-type="hero"]'));
-
-      function runHero() {
-        var chain = Promise.resolve();
-        heroText.forEach(function (el, index) {
-          var last = index === heroText.length - 1;
-          chain = chain.then(function () { return type(el, index === 0 ? 40 : 28, last); });
-        });
-        chain.then(function () { hero.classList.add('hero-done'); });
+      var typed = document.querySelectorAll('[data-type]');
+      if (reduce) {
+        typed.forEach(function (el) { el.classList.add('type-ready'); });
+        return;
       }
 
-      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      var timeout = new Promise(function (resolve) { setTimeout(resolve, 1200); });
-      Promise.race([fontsReady, timeout]).then(runHero);
+      var loops = Array.prototype.map.call(typed, function (el) {
+        return { el: el, loop: makeLoop(el), visible: false };
+      });
+      var pageReady = false;
 
-      var viewText = document.querySelectorAll('[data-type="view"]');
-      if (reduce || !('IntersectionObserver' in window)) {
-        viewText.forEach(function (el) { el.classList.add('type-ready'); });
-      } else {
+      function sync(item) {
+        if (pageReady && item.visible) { item.loop.start(); } else { item.loop.stop(); }
+      }
+
+      if (hasObserver) {
         var typeObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              typeObserver.unobserve(entry.target);
-              type(entry.target, 38, false);
-            }
+            loops.forEach(function (item) {
+              if (item.el === entry.target) {
+                item.visible = entry.isIntersecting;
+                sync(item);
+              }
+            });
           });
-        }, { threshold: 0.6 });
-        viewText.forEach(function (el) { typeObserver.observe(el); });
+        }, { threshold: 0.3 });
+        loops.forEach(function (item) { typeObserver.observe(item.el); });
+      } else {
+        loops.forEach(function (item) { item.visible = true; });
       }
+
+      var loaded = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise(function (resolve) { window.addEventListener('load', resolve); });
+      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      var fallback = new Promise(function (resolve) { setTimeout(resolve, 5000); });
+
+      Promise.all([loaded, Promise.race([fontsReady, fallback])]).then(function () {
+        setTimeout(function () {
+          pageReady = true;
+          loops.forEach(sync);
+        }, 900);
+      });
     })();
   </script>
 </body>
