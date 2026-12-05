@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Firjar:wght@100..800&family=Playwrite+AU+SA+Guides&family=Space+Grotesk:wght@300..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Firjar:wght@100..800&family=Space+Grotesk:wght@300..700&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -180,7 +180,6 @@
         </div>
       </div>
 
-
       <div class="swipe-hint reveal" aria-hidden="true">
         <span class="swipe-text">Swipe through projects</span>
         <i class="fa-solid fa-arrow-right-long"></i>
@@ -205,8 +204,6 @@
           </ul>
         </div>
       </div>
-
-
 
       <div class="whatido">
         <div class="do-card reveal" style="--d:0.08s">
@@ -238,7 +235,6 @@
       </div>
     </section>
 
-
   </main>
 
   <script>
@@ -254,27 +250,15 @@
       });
 
       document.querySelectorAll('img.sk').forEach(function (img) {
-        var state = {
-          waited: false,
-          result: img.complete ? (img.naturalWidth ? 'is-loaded' : 'is-failed') : null
-        };
-        function finish() {
-          if (state.waited && state.result) { img.classList.add(state.result); }
+        function markLoaded() {
+          img.classList.add(img.complete && img.naturalWidth ? 'is-loaded' : 'is-failed');
         }
-        img.addEventListener('load', function () { state.result = 'is-loaded'; finish(); });
-        img.addEventListener('error', function () { state.result = 'is-failed'; finish(); });
-        if (reduce || !hasObserver) {
-          state.waited = true;
-          finish();
+        if (img.complete) {
+          markLoaded();
           return;
         }
-        var seen = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) {
-            seen.disconnect();
-            setTimeout(function () { state.waited = true; finish(); }, 800);
-          }
-        });
-        seen.observe(img);
+        img.addEventListener('load', function () { img.classList.add('is-loaded'); });
+        img.addEventListener('error', function () { img.classList.add('is-failed'); });
       });
 
       var reveals = document.querySelectorAll('.reveal');
@@ -418,9 +402,8 @@
         ? Promise.resolve()
         : new Promise(function (resolve) { window.addEventListener('load', resolve); });
       var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      var fallback = new Promise(function (resolve) { setTimeout(resolve, 5000); });
 
-      Promise.all([loaded, Promise.race([fontsReady, fallback])]).then(function () {
+      Promise.all([loaded, fontsReady]).then(function () {
         setTimeout(function () {
           pageReady = true;
           loops.forEach(sync);
