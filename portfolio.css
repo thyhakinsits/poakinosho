@@ -81,7 +81,7 @@ header {
   text-align: center;
   gap: 10px;
   padding-bottom: 80px;
-  margin-top: 160px;
+  margin-top: 170px;
 }
 
 .main-section h1 {
@@ -432,7 +432,7 @@ hr {
   align-items: start;
   padding: 100px 60px 120px;
   font-family: "Space Grotesk", sans-serif;
-  background-color: #f8f3e6; 
+  background-color: #fdfcf8ee;
 }
 
 .whatido-left {
@@ -440,7 +440,7 @@ hr {
   flex-direction: column;
   gap: 18px;
   position: sticky;
-  top: 120px; 
+  top: 120px;
 }
 .section4 h4 {
   font-size: 13px;
@@ -502,7 +502,9 @@ hr {
   background-color: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.1s ease-out;
 }
 .do-card:hover {
   transform: translateY(-4px);
@@ -559,21 +561,35 @@ hr {
   padding: 18px 0;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
 }
 
 .marquee-group {
   display: flex;
   flex-shrink: 0;
-  min-width: 100%;           
+  min-width: 100%;
   justify-content: space-around;
   align-items: center;
   animation: marquee-scroll 30s linear infinite;
 }
 
 @keyframes marquee-scroll {
-  to { transform: translateX(-100%); }
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .marquee-group li {
@@ -668,7 +684,6 @@ img {
     background-color: #ffffff;
   }
 
-  
   .project-showcase {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -757,7 +772,9 @@ img {
     height: 2px;
     border-radius: 2px;
     background-color: rgb(36, 36, 39);
-    transition: transform 0.25s ease, opacity 0.2s ease;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
   }
   .nav-toggle:checked + .nav-burger {
     background-color: rgb(252, 172, 81);
@@ -787,7 +804,10 @@ img {
     visibility: hidden;
     transform: translateY(-10px) scale(0.98);
     transform-origin: top right;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
   }
   .nav-toggle:checked ~ .main-nav {
     opacity: 1;
@@ -804,7 +824,9 @@ img {
   .nav-list li {
     opacity: 0;
     transform: translateY(8px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
   }
   .nav-list li:hover {
     text-decoration: none;
@@ -813,10 +835,18 @@ img {
     opacity: 1;
     transform: none;
   }
-  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(2) { transition-delay: 0.04s; }
-  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(3) { transition-delay: 0.08s; }
-  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(4) { transition-delay: 0.12s; }
-  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(5) { transition-delay: 0.16s; }
+  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(2) {
+    transition-delay: 0.04s;
+  }
+  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(3) {
+    transition-delay: 0.08s;
+  }
+  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(4) {
+    transition-delay: 0.12s;
+  }
+  .nav-toggle:checked ~ .main-nav .nav-list li:nth-child(5) {
+    transition-delay: 0.16s;
+  }
 
   .nav-list a {
     display: flex;
@@ -886,7 +916,7 @@ img {
 
 @media (max-width: 600px) {
   .main-section {
-    margin-top: 112px;
+    margin-top: 130px;
   }
   .main-section-btn {
     flex-direction: column;
@@ -925,7 +955,6 @@ img {
     max-width: none;
   }
 
-  
   .project-showcase {
     display: flex;
     gap: 14px;
@@ -987,12 +1016,21 @@ img {
     }
   }
   @keyframes swipe-fill {
-    from { transform: scaleX(0.34); }
-    to { transform: scaleX(1); }
+    from {
+      transform: scaleX(0.34);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
   @keyframes nudge {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
   }
 
   .section4 h2 {
@@ -1037,11 +1075,21 @@ img {
 .marquee-group li i {
   font-size: 26px;
 }
-.ic-git { color: #f05032; }
-.ic-github { color: #181717; }
-.ic-html { color: #e34f26; }
-.ic-css { color: #1572b6; }
-.ic-bootstrap { color: #7952b3; }
+.ic-git {
+  color: #f05032;
+}
+.ic-github {
+  color: #181717;
+}
+.ic-html {
+  color: #e34f26;
+}
+.ic-css {
+  color: #1572b6;
+}
+.ic-bootstrap {
+  color: #7952b3;
+}
 .marquee-group li img.is-failed {
   display: none;
 }
@@ -1095,7 +1143,9 @@ img {
   animation: blink 0.9s steps(1) infinite;
 }
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .js img.sk:not(.is-loaded):not(.is-failed) {
@@ -1122,8 +1172,12 @@ img.sk.is-failed {
   font-size: 13px;
 }
 @keyframes shimmer {
-  from { background-position: 120% 0; }
-  to { background-position: -120% 0; }
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
