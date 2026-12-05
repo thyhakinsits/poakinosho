@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add("js");</script>
 
   <link rel="shortcut icon" href="./images/portfolio image.png" type="image/x-icon" />
 
@@ -35,7 +36,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#stack">Stack</a></li>
-      <li class="text-github"><a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer"><i
+      <li class="text-github"><a href="https://github.com" target="_blank" rel="noopener noreferrer"><i
             class="fa-brands fa-github"></i> GitHub</a></li>
     </ul>
     </nav>
@@ -44,43 +45,47 @@
   <main>
 
     <section id="home" class="main-section">
-      <h1>HTML / CSS DEVELOPER</h1>
-      <h2>Structured code. <br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
-      <p>Building responsive, semantic, and pixel-accurate <br> web interfaces from existing designs.</p>
+      <h1 data-type="hero">HTML / CSS DEVELOPER</h1>
+      <h2 data-type="hero">Structured code. <br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
+      <p class="hero-after">Building responsive, semantic, and pixel-accurate <br> web interfaces from existing designs.</p>
 
-      <div class="main-section-btn">
+      <div class="main-section-btn hero-after">
         <a href="#projects" class="view-project">View Projects <i class="fa-solid fa-arrow-right"></i></a>
         <a href="#contact" class="get-in-touch">Get in Touch <i class="fa-solid fa-circle-arrow-down"></i></a>
       </div>
     </section>
 
     <section class="marquee" aria-label="Tools and platforms I use">
-      <div class="marquee-viewport">
+      <div class="marquee-viewport reveal">
         <ul class="marquee-group">
-          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
-          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
-          <li><img src="https://cdn.simpleicons.org/git" alt="" width="26" height="26"><span>Git</span></li>
-          <li><img src="https://cdn.simpleicons.org/github" alt="" width="26" height="26"><span>GitHub</span></li>
-          <li><img src="https://cdn.simpleicons.org/html5" alt="" width="26" height="26"><span>HTML5</span></li>
-          <li><img src="https://cdn.simpleicons.org/css3" alt="" width="26" height="26"><span>CSS3</span></li>
+          <li><img class="sk" src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
+          <li><img class="sk" src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
+          <li><i class="fa-brands fa-git-alt ic-git"></i><span>Git</span></li>
+          <li><i class="fa-brands fa-github ic-github"></i><span>GitHub</span></li>
+          <li><i class="fa-brands fa-html5 ic-html"></i><span>HTML5</span></li>
+          <li><i class="fa-brands fa-css3-alt ic-css"></i><span>CSS3</span></li>
+          <li><i class="fa-brands fa-bootstrap ic-bootstrap"></i><span>Bootstrap</span></li>
         </ul>
 
         <ul class="marquee-group" aria-hidden="true">
-          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
-          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
-          <li><img src="https://cdn.simpleicons.org/git" alt="" width="26" height="26"><span>Git</span></li>
-          <li><img src="https://cdn.simpleicons.org/github" alt="" width="26" height="26"><span>GitHub</span></li>
-          <li><img src="https://cdn.simpleicons.org/html5" alt="" width="26" height="26"><span>HTML5</span></li>
-          <li><img src="https://cdn.simpleicons.org/css3" alt="" width="26" height="26"><span>CSS3</span></li>
+          <li><img class="sk" src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
+          <li><img class="sk" src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
+          <li><i class="fa-brands fa-git-alt ic-git"></i><span>Git</span></li>
+          <li><i class="fa-brands fa-github ic-github"></i><span>GitHub</span></li>
+          <li><i class="fa-brands fa-html5 ic-html"></i><span>HTML5</span></li>
+          <li><i class="fa-brands fa-css3-alt ic-css"></i><span>CSS3</span></li>
+          <li><i class="fa-brands fa-bootstrap ic-bootstrap"></i><span>Bootstrap</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section2">
 
-      <img src="./images/portfolio image.png" alt="Precious Akinosho portrait" width="330">
+      <div class="portrait reveal">
+        <img class="sk" src="./images/portfolio image.png" alt="Precious Akinosho portrait" width="330">
+      </div>
 
-      <div class="about-side">
+      <div class="about-side reveal" style="--d:0.12s">
         <div class="about-me">
           <h5>ABOUT ME</h5>
           <a href="#contact">Available <i class="fa-solid fa-wifi"></i></a>
@@ -103,15 +108,15 @@
 
     <section id="projects" class="section3">
       <div class="project-showcase-title">
-        <div class="left-side">
+        <div class="left-side reveal">
           <h3>FEATURED WORK</h3>
           <h1>Selected Projects &amp; <span class="h2"> UI <br> Rebuilds</span></h1>
           <h4>Selected front-end builds and layout recreations, with more case <br> studies coming soon.</h4>
         </div>
 
-        <div class="right-side">
+        <div class="right-side reveal" style="--d:0.12s">
           <h3>WHO'S BEHIND THE CODE</h3>
-          <h2 class="name">Precious Akinosho</h2>
+          <h2 class="name" data-type="view">Precious Akinosho</h2>
           <h5>HTML / CSS DEVELOPER</h5>
           <p>Translating visual designs into clean, semantic HTML <br> and responsive CSS built for structural clarity,
             accurate <br> spacing, and reliable performance across every screen</p>
@@ -119,8 +124,8 @@
       </div>
 
       <div class="project-showcase">
-        <div class="card">
-          <img src="./images/bite-preview.png" alt="Bites restaurant website preview">
+        <div class="card reveal" style="--d:0s">
+          <img class="sk" loading="lazy" src="./images/bite-preview.png" alt="Bites restaurant website preview">
           <h2>Bites</h2>
           <p>A restaurant website featuring popular dishes, menu highlights, reservations and chef profiles.</p>
           <ul>
@@ -135,8 +140,8 @@
           </div>
         </div>
 
-        <div class="card">
-          <img src="./images/netflix-preview.png" alt="Netflix landing page rebuild preview">
+        <div class="card reveal" style="--d:0.1s">
+          <img class="sk" loading="lazy" src="./images/netflix-preview.png" alt="Netflix landing page rebuild preview">
           <h2>Netflix</h2>
           <p>A streaming platform landing page featuring trending titles, membership benefits and frequently asked
             questions.</p>
@@ -152,8 +157,8 @@
           </div>
         </div>
 
-        <div class="card">
-          <img src="./images/resend-preview.png" alt="Resend developer platform UI rebuild preview">
+        <div class="card reveal" style="--d:0.2s">
+          <img class="sk" loading="lazy" src="./images/resend-preview.png" alt="Resend developer platform UI rebuild preview">
           <h2>Resend</h2>
           <p>A recreation of the Resend developer platform website showcasing email services, platform features and
             integrations.</p>
@@ -171,7 +176,7 @@
       </div>
     
 
-      <div class="swipe-hint" aria-hidden="true">
+      <div class="swipe-hint reveal" aria-hidden="true">
         <span class="swipe-text">Swipe through projects</span>
         <i class="fa-solid fa-arrow-right-long"></i>
         <div class="swipe-bar"><span></span></div>
@@ -179,7 +184,7 @@
     </section>
 
     <section id="services" class="section4">
-      <div class="whatido-left">
+      <div class="whatido-left reveal">
         <h4>WHAT I DO</h4>
         <h2>Design in, <span class="h2">live site out.</span></h2>
         <p>From an existing design to a responsive page that is online and ready to share.</p>
@@ -191,6 +196,7 @@
             <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
             <li><i class="fa-brands fa-git-alt"></i> Git</li>
             <li><i class="fa-brands fa-github"></i> GitHub</li>
+            <li><i class="fa-brands fa-bootstrap"></i> Bootstrap</li>
           </ul>
         </div>
       </div>
@@ -198,7 +204,7 @@
 
 
       <div class="whatido">
-        <div class="do-card">
+        <div class="do-card reveal" style="--d:0.08s">
           <div class="do-icon"><i class="fa-solid fa-code"></i></div>
           <div class="do-text">
             <h5>01</h5>
@@ -207,7 +213,7 @@
           </div>
         </div>
 
-        <div class="do-card">
+        <div class="do-card reveal" style="--d:0.16s">
           <div class="do-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
           <div class="do-text">
             <h5>02</h5>
@@ -216,7 +222,7 @@
           </div>
         </div>
 
-        <div class="do-card">
+        <div class="do-card reveal" style="--d:0.24s">
           <div class="do-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
           <div class="do-text">
             <h5>03</h5>
@@ -231,12 +237,140 @@
   </main>
 
   <script>
-    // closes the mobile menu after a link is tapped
-    document.querySelectorAll('.main-nav a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        document.getElementById('nav-toggle').checked = false;
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var toggle = document.getElementById('nav-toggle');
+
+      document.querySelectorAll('.main-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggle.checked = false;
+        });
       });
-    });
+
+      document.querySelectorAll('img.sk').forEach(function (img) {
+        function done() { img.classList.add('is-loaded'); }
+        function failed() { img.classList.add('is-failed'); }
+        if (img.complete) {
+          if (img.naturalWidth) { done(); } else { failed(); }
+        } else {
+          img.addEventListener('load', done);
+          img.addEventListener('error', failed);
+        }
+      });
+
+      var reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      function split(el) {
+        var chars = [];
+        function walk(node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+            if (child.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              child.textContent.split(/(\s+)/).forEach(function (part) {
+                if (!part) { return; }
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(' '));
+                  return;
+                }
+                var word = document.createElement('span');
+                word.className = 'type-word';
+                part.split('').forEach(function (letter) {
+                  var ch = document.createElement('span');
+                  ch.className = 'type-char';
+                  ch.textContent = letter;
+                  word.appendChild(ch);
+                  chars.push(ch);
+                });
+                frag.appendChild(word);
+              });
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+              walk(child);
+            }
+          });
+        }
+        walk(el);
+        return chars;
+      }
+
+      function type(el, speed, keepCaret) {
+        return new Promise(function (resolve) {
+          if (reduce) {
+            el.classList.add('type-ready');
+            resolve();
+            return;
+          }
+          var chars = split(el);
+          var caret = document.createElement('span');
+          caret.className = 'type-caret';
+          var i = 0;
+          el.classList.add('type-ready');
+          if (!chars.length) { resolve(); return; }
+          chars[0].parentNode.insertBefore(caret, chars[0]);
+          function step() {
+            chars[i].classList.add('on');
+            i++;
+            if (i < chars.length) {
+              chars[i].parentNode.insertBefore(caret, chars[i]);
+              setTimeout(step, speed);
+            } else {
+              chars[i - 1].parentNode.appendChild(caret);
+              if (keepCaret) {
+                setTimeout(function () { caret.remove(); }, 2200);
+              } else {
+                caret.remove();
+              }
+              resolve();
+            }
+          }
+          setTimeout(step, speed);
+        });
+      }
+
+      var hero = document.querySelector('.main-section');
+      var heroText = Array.prototype.slice.call(hero.querySelectorAll('[data-type="hero"]'));
+
+      function runHero() {
+        var chain = Promise.resolve();
+        heroText.forEach(function (el, index) {
+          var last = index === heroText.length - 1;
+          chain = chain.then(function () { return type(el, index === 0 ? 40 : 28, last); });
+        });
+        chain.then(function () { hero.classList.add('hero-done'); });
+      }
+
+      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      var timeout = new Promise(function (resolve) { setTimeout(resolve, 1200); });
+      Promise.race([fontsReady, timeout]).then(runHero);
+
+      var viewText = document.querySelectorAll('[data-type="view"]');
+      if (reduce || !('IntersectionObserver' in window)) {
+        viewText.forEach(function (el) { el.classList.add('type-ready'); });
+      } else {
+        var typeObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              typeObserver.unobserve(entry.target);
+              type(entry.target, 38, false);
+            }
+          });
+        }, { threshold: 0.6 });
+        viewText.forEach(function (el) { typeObserver.observe(el); });
+      }
+    })();
   </script>
 </body>
 

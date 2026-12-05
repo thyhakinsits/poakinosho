@@ -156,7 +156,7 @@ header {
   gap: 32px;
 }
 
-.section2 > img {
+.portrait img {
   max-width: 100%;
   height: auto;
   border-radius: 14px;
@@ -432,6 +432,7 @@ hr {
   align-items: start;
   padding: 100px 60px 120px;
   font-family: "Space Grotesk", sans-serif;
+  background-color: #f8f3e6; 
 }
 
 .whatido-left {
@@ -538,8 +539,6 @@ hr {
   color: #4b5563;
 }
 
-
-
 .marquee {
   font-family: "Space Grotesk", sans-serif;
   padding: 0 0 70px;
@@ -587,15 +586,6 @@ hr {
   font-weight: 500;
 }
 
-
-/* =========================================================
-   RESPONSIVE LAYER
-   Breakpoints: 1100 (small laptop / tablet landscape)
-                1000 (about + services go single column)
-                 860 (tablet portrait: header becomes a menu)
-                 600 (phone: buttons, swipeable projects)
-   ========================================================= */
-
 section {
   scroll-margin-top: 100px;
 }
@@ -604,7 +594,6 @@ img {
   max-width: 100%;
 }
 
-/* mobile-only parts stay hidden on desktop */
 .nav-toggle {
   position: absolute;
   opacity: 0;
@@ -615,7 +604,6 @@ img {
   display: none;
 }
 
-/* keyboard focus */
 .nav-toggle:focus-visible + .nav-burger,
 .main-nav a:focus-visible,
 .main-section-btn a:focus-visible,
@@ -626,7 +614,6 @@ img {
   outline-offset: 3px;
 }
 
-/* touch screens: no stuck hover lifts, a quick press instead */
 @media (hover: none) {
   .nav-list li:hover,
   .main-section-btn a:hover,
@@ -645,7 +632,6 @@ img {
   transition: transform 0.08s ease-out;
 }
 
-/* ---------- small laptop / tablet landscape ---------- */
 @media (max-width: 1100px) {
   header {
     width: 92%;
@@ -682,7 +668,7 @@ img {
     background-color: #ffffff;
   }
 
-  /* tablet: two cards per row, the third sits centred underneath */
+  
   .project-showcase {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -704,14 +690,18 @@ img {
   }
 }
 
-/* ---------- about + services stack ---------- */
 @media (max-width: 1000px) {
   .section2 {
     flex-direction: column;
     padding: 20px 28px 90px;
     gap: 44px;
   }
-  .section2 > img {
+  .portrait {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .portrait img {
     width: min(340px, 78%);
     height: auto;
     margin-right: 14px;
@@ -738,7 +728,6 @@ img {
   }
 }
 
-/* ---------- tablet portrait: header turns into a menu ---------- */
 @media (max-width: 860px) {
   header {
     width: calc(100% - 24px);
@@ -880,6 +869,9 @@ img {
     width: 22px;
     height: 22px;
   }
+  .marquee-group li i {
+    font-size: 22px;
+  }
 
   .section2 {
     padding: 8px 24px 80px;
@@ -892,7 +884,6 @@ img {
   }
 }
 
-/* ---------- phone ---------- */
 @media (max-width: 600px) {
   .main-section {
     margin-top: 112px;
@@ -934,7 +925,7 @@ img {
     max-width: none;
   }
 
-  /* projects become a swipeable row with the next card peeking in */
+  
   .project-showcase {
     display: flex;
     gap: 14px;
@@ -1040,5 +1031,124 @@ img {
   .nav-list li,
   .nav-burger span {
     transition: none;
+  }
+}
+
+
+.marquee-group li i {
+  font-size: 26px;
+}
+.ic-git { color: #f05032; }
+.ic-github { color: #181717; }
+.ic-html { color: #e34f26; }
+.ic-css { color: #1572b6; }
+.ic-bootstrap { color: #7952b3; }
+.marquee-group li img.is-failed {
+  display: none;
+}
+
+.js .reveal {
+  opacity: 0;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  animation: rise 0.9s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js [data-type]:not(.type-ready) {
+  visibility: hidden;
+}
+.type-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.type-char {
+  opacity: 0;
+}
+.type-char.on {
+  opacity: 1;
+}
+.type-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+.type-caret::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2em;
+  width: 0.07em;
+  height: 1em;
+  background-color: currentColor;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.js .hero-after {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js .main-section.hero-done .hero-after {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .main-section.hero-done .main-section-btn {
+  transition-delay: 0.15s;
+}
+
+.js img.sk:not(.is-loaded):not(.is-failed) {
+  background: linear-gradient(100deg, #ececec 30%, #f8f8f8 50%, #ececec 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+  color: transparent;
+}
+.js .portrait img.sk:not(.is-loaded):not(.is-failed) {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+.js .card img.sk:not(.is-loaded):not(.is-failed) {
+  aspect-ratio: 16 / 10;
+  max-height: none;
+}
+img.sk.is-failed {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  font-size: 13px;
+}
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .hero-after {
+    opacity: 1;
+    transform: none;
+  }
+  .js .reveal.is-visible {
+    animation: none;
+  }
+  .type-caret {
+    display: none;
+  }
+  img.sk {
+    animation: none;
   }
 }
