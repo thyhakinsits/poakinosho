@@ -1314,6 +1314,9 @@ header input:focus-visible + label,
 }
 
 @media (max-width: 480px) {
+  .main-section {
+    margin-top: 140px;
+  }
   .contact-info h2 {
     font-size: 34px;
   }
