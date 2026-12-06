@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      document.documentElement.classList.add("loaded");
+    });
+  </script>
 
   <link rel="shortcut icon" href="./images/portfolio image.png" type="image/x-icon" />
 
@@ -32,22 +37,23 @@
 
     <nav class="main-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li class="text-github"><a href="https://github.com" target="_blank" rel="noopener noreferrer"><i
-              class="fa-brands fa-github"></i> GitHub</a></li>
-      </ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li class="text-github"><a href="https://github.com" target="_blank" rel="noopener noreferrer"><i
+            class="fa-brands fa-github"></i> GitHub</a></li>
+      <li class="nav-resume"><a href="./document/Akinosho%20Precious%20Olakunmi_Resume%20INT.pdf" download="Precious Akinosho-Resume.pdf"><i class="fa-solid fa-download"></i> Download Resume</a></li>
+    </ul>
     </nav>
   </header>
 
   <main>
 
     <section id="home" class="main-section">
-      <h1 data-type>HTML / CSS DEVELOPER</h1>
+      <h1 class="typing" style="--n: 20"><span>HTML / CSS DEVELOPER</span></h1>
       <h2>Structured code. <br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
-      <p>Building responsive, semantic, and pixel-accurate <br> web interfaces from existing designs.</p>
+      <p>Front-end development, from design to deployment.</p>
 
       <div class="main-section-btn">
         <a href="#projects" class="view-project">View Projects <i class="fa-solid fa-arrow-right"></i></a>
@@ -56,12 +62,10 @@
     </section>
 
     <section class="marquee" aria-label="Tools and platforms I use">
-      <div class="marquee-viewport reveal">
+      <div class="marquee-viewport">
         <ul class="marquee-group">
-          <li><img class="sk" src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span>
-          </li>
-          <li><img class="sk" src="https://cdn.simpleicons.org/hostinger" alt="" width="26"
-              height="26"><span>Hostinger</span></li>
+          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
+          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
           <li><i class="fa-brands fa-git-alt ic-git"></i><span>Git</span></li>
           <li><i class="fa-brands fa-github ic-github"></i><span>GitHub</span></li>
           <li><i class="fa-brands fa-html5 ic-html"></i><span>HTML5</span></li>
@@ -70,10 +74,8 @@
         </ul>
 
         <ul class="marquee-group" aria-hidden="true">
-          <li><img class="sk" src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span>
-          </li>
-          <li><img class="sk" src="https://cdn.simpleicons.org/hostinger" alt="" width="26"
-              height="26"><span>Hostinger</span></li>
+          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
+          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
           <li><i class="fa-brands fa-git-alt ic-git"></i><span>Git</span></li>
           <li><i class="fa-brands fa-github ic-github"></i><span>GitHub</span></li>
           <li><i class="fa-brands fa-html5 ic-html"></i><span>HTML5</span></li>
@@ -85,51 +87,38 @@
 
     <section class="section2">
 
-      <div class="portrait reveal">
-        <img class="sk" src="./images/portfolio image.png" alt="Precious Akinosho portrait" width="330">
-      </div>
+      <img src="./images/portfolio image.png" alt="Precious Akinosho portrait" width="330">
 
-      <div class="about-side reveal" style="--d:0.12s">
+      <div class="about-side">
         <div class="about-me">
           <h5>ABOUT ME</h5>
           <a href="#contact">Available <i class="fa-solid fa-wifi"></i></a>
         </div>
-        <h1>From design file to working page, without losing a pixel.</h1>
-        <div class="text-tag">
-          <p>I build responsive, semantic web interfaces from existing designs, with clean structure underneath and
-            layouts that hold up on every screen</p>
-          <hr>
-          <div class="span-class">
-            <span>01 &nbsp;&nbsp;&nbsp;Semantic</span>
-            <span>02 &nbsp;&nbsp; Responsive Layout</span>
-            <span>03 &nbsp;&nbsp; Seamless design translation</span>
-          </div>
-        </div>
 
-        <a href="#stack">See my Stack <i class="fa-solid fa-layer-group"></i></a>
+        <h2 class="about-name typing" style="--n: 17"><span>Precious Akinosho</span></h2>
+        <p class="about-role">HTML / CSS Developer · Information Systems Undergraduate</p>
+        <p class="about-quote">From design file to working page, without losing a pixel.</p>
+        <p class="about-text">Translating visual designs into clean, semantic HTML and responsive CSS, built for structural clarity and reliable performance on every screen.</p>
+
+        <div class="about-actions">
+          <a href="#stack">See my Stack <i class="fa-solid fa-layer-group"></i></a>
+          <a href="./document/Akinosho%20Precious%20Olakunmi_Resume%20INT.pdf" class="resume-btn" download="Precious Akinosho-Resume.pdf">Download Resume <i class="fa-solid fa-download"></i></a>
+        </div>
       </div>
     </section>
 
     <section id="projects" class="section3">
       <div class="project-showcase-title">
-        <div class="left-side reveal">
+        <div class="left-side">
           <h3>FEATURED WORK</h3>
           <h1>Selected Projects &amp; <span class="h2"> UI <br> Rebuilds</span></h1>
           <h4>Selected front-end builds and layout recreations, with more case <br> studies coming soon.</h4>
         </div>
-
-        <div class="right-side reveal" style="--d:0.12s">
-          <h3>WHO'S BEHIND THE CODE</h3>
-          <h2 class="name" data-type>Precious Akinosho</h2>
-          <h5>HTML / CSS DEVELOPER</h5>
-          <p>Translating visual designs into clean, semantic HTML <br> and responsive CSS built for structural clarity,
-            accurate <br> spacing, and reliable performance across every screen</p>
-        </div>
       </div>
 
       <div class="project-showcase">
-        <div class="card reveal" style="--d:0s">
-          <img class="sk" loading="lazy" src="./images/bite-preview.png" alt="Bites restaurant website preview">
+        <div class="card">
+          <img loading="lazy" src="./images/bite-preview.png" alt="Bites restaurant website preview">
           <h2>Bites</h2>
           <p>A restaurant website featuring popular dishes, menu highlights, reservations and chef profiles.</p>
           <ul>
@@ -144,8 +133,8 @@
           </div>
         </div>
 
-        <div class="card reveal" style="--d:0.1s">
-          <img class="sk" loading="lazy" src="./images/netflix-preview.png" alt="Netflix landing page rebuild preview">
+        <div class="card">
+          <img loading="lazy" src="./images/netflix-preview.png" alt="Netflix landing page rebuild preview">
           <h2>Netflix</h2>
           <p>A streaming platform landing page featuring trending titles, membership benefits and frequently asked
             questions.</p>
@@ -161,9 +150,8 @@
           </div>
         </div>
 
-        <div class="card reveal" style="--d:0.2s">
-          <img class="sk" loading="lazy" src="./images/resend-preview.png"
-            alt="Resend developer platform UI rebuild preview">
+        <div class="card">
+          <img loading="lazy" src="./images/resend-preview.png" alt="Resend developer platform UI rebuild preview">
           <h2>Resend</h2>
           <p>A recreation of the Resend developer platform website showcasing email services, platform features and
             integrations.</p>
@@ -179,8 +167,9 @@
           </div>
         </div>
       </div>
+    
 
-      <div class="swipe-hint reveal" aria-hidden="true">
+      <div class="swipe-hint" aria-hidden="true">
         <span class="swipe-text">Swipe through projects</span>
         <i class="fa-solid fa-arrow-right-long"></i>
         <div class="swipe-bar"><span></span></div>
@@ -188,7 +177,7 @@
     </section>
 
     <section id="services" class="section4">
-      <div class="whatido-left reveal">
+      <div class="whatido-left">
         <h4>WHAT I DO</h4>
         <h2>Design in, <span class="h2">live site out.</span></h2>
         <p>From an existing design to a responsive page that is online and ready to share.</p>
@@ -201,12 +190,15 @@
             <li><i class="fa-brands fa-git-alt"></i> Git</li>
             <li><i class="fa-brands fa-github"></i> GitHub</li>
             <li><i class="fa-brands fa-bootstrap"></i> Bootstrap</li>
+            <li><i class="fa-solid fa-sitemap"></i> Semantic HTML</li>
+            <li><i class="fa-solid fa-mobile-screen-button"></i> Responsive Layout</li>
+            <li><i class="fa-solid fa-pen-ruler"></i> Seamless Design Translation</li>
           </ul>
         </div>
       </div>
 
       <div class="whatido">
-        <div class="do-card reveal" style="--d:0.08s">
+        <div class="do-card">
           <div class="do-icon"><i class="fa-solid fa-code"></i></div>
           <div class="do-text">
             <h5>01</h5>
@@ -215,7 +207,7 @@
           </div>
         </div>
 
-        <div class="do-card reveal" style="--d:0.16s">
+        <div class="do-card">
           <div class="do-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
           <div class="do-text">
             <h5>02</h5>
@@ -224,7 +216,7 @@
           </div>
         </div>
 
-        <div class="do-card reveal" style="--d:0.24s">
+        <div class="do-card">
           <div class="do-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
           <div class="do-text">
             <h5>03</h5>
@@ -238,178 +230,11 @@
   </main>
 
   <script>
-    (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var hasObserver = 'IntersectionObserver' in window;
-      var toggle = document.getElementById('nav-toggle');
-
-      document.querySelectorAll('.main-nav a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          toggle.checked = false;
-        });
+    document.querySelectorAll(".main-nav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.getElementById("nav-toggle").checked = false;
       });
-
-      document.querySelectorAll('img.sk').forEach(function (img) {
-        function markLoaded() {
-          img.classList.add(img.complete && img.naturalWidth ? 'is-loaded' : 'is-failed');
-        }
-        if (img.complete) {
-          markLoaded();
-          return;
-        }
-        img.addEventListener('load', function () { img.classList.add('is-loaded'); });
-        img.addEventListener('error', function () { img.classList.add('is-failed'); });
-      });
-
-      var reveals = document.querySelectorAll('.reveal');
-      if (reduce || !hasObserver) {
-        reveals.forEach(function (el) { el.classList.add('is-visible'); });
-      } else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-        reveals.forEach(function (el) { io.observe(el); });
-      }
-
-      function split(el) {
-        var chars = [];
-        function walk(node) {
-          Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-            if (child.nodeType === 3) {
-              var frag = document.createDocumentFragment();
-              child.textContent.split(/(\s+)/).forEach(function (part) {
-                if (!part) { return; }
-                if (/^\s+$/.test(part)) {
-                  frag.appendChild(document.createTextNode(' '));
-                  return;
-                }
-                var word = document.createElement('span');
-                word.className = 'type-word';
-                part.split('').forEach(function (letter) {
-                  var ch = document.createElement('span');
-                  ch.className = 'type-char';
-                  ch.textContent = letter;
-                  word.appendChild(ch);
-                  chars.push(ch);
-                });
-                frag.appendChild(word);
-              });
-              node.replaceChild(frag, child);
-            } else if (child.nodeType === 1 && child.tagName !== 'BR') {
-              walk(child);
-            }
-          });
-        }
-        walk(el);
-        return chars;
-      }
-
-      function makeLoop(el) {
-        var chars = split(el);
-        var caret = document.createElement('span');
-        caret.className = 'type-caret';
-        var index = 0;
-        var direction = 1;
-        var timer = null;
-        var active = false;
-
-        function place() {
-          if (index < chars.length) {
-            chars[index].parentNode.insertBefore(caret, chars[index]);
-          } else {
-            chars[chars.length - 1].parentNode.appendChild(caret);
-          }
-        }
-
-        function tick() {
-          if (!active) { return; }
-          if (direction === 1) {
-            if (index < chars.length) {
-              chars[index].classList.add('on');
-              index++;
-              place();
-              timer = setTimeout(tick, 90);
-            } else {
-              direction = -1;
-              timer = setTimeout(tick, 2200);
-            }
-          } else {
-            if (index > 0) {
-              index--;
-              chars[index].classList.remove('on');
-              place();
-              timer = setTimeout(tick, 45);
-            } else {
-              direction = 1;
-              timer = setTimeout(tick, 600);
-            }
-          }
-        }
-
-        place();
-        el.classList.add('type-ready');
-
-        return {
-          start: function () {
-            if (active) { return; }
-            active = true;
-            timer = setTimeout(tick, 200);
-          },
-          stop: function () {
-            active = false;
-            clearTimeout(timer);
-          }
-        };
-      }
-
-      var typed = document.querySelectorAll('[data-type]');
-      if (reduce) {
-        typed.forEach(function (el) { el.classList.add('type-ready'); });
-        return;
-      }
-
-      var loops = Array.prototype.map.call(typed, function (el) {
-        return { el: el, loop: makeLoop(el), visible: false };
-      });
-      var pageReady = false;
-
-      function sync(item) {
-        if (pageReady && item.visible) { item.loop.start(); } else { item.loop.stop(); }
-      }
-
-      if (hasObserver) {
-        var typeObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            loops.forEach(function (item) {
-              if (item.el === entry.target) {
-                item.visible = entry.isIntersecting;
-                sync(item);
-              }
-            });
-          });
-        }, { threshold: 0.3 });
-        loops.forEach(function (item) { typeObserver.observe(item.el); });
-      } else {
-        loops.forEach(function (item) { item.visible = true; });
-      }
-
-      var loaded = document.readyState === 'complete'
-        ? Promise.resolve()
-        : new Promise(function (resolve) { window.addEventListener('load', resolve); });
-      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-
-      Promise.all([loaded, fontsReady]).then(function () {
-        setTimeout(function () {
-          pageReady = true;
-          loops.forEach(sync);
-        }, 900);
-      });
-    })();
+    });
   </script>
 </body>
 
