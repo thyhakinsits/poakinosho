@@ -115,13 +115,26 @@ header label {
   font-size: 16px;
 }
 
+.main-section,
+.marquee,
+.section2,
+.section3 {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(620px circle at 92% 0%, rgba(252, 172, 81, 0.16), transparent 65%),
+    radial-gradient(520px circle at 0% 100%, rgba(252, 172, 81, 0.08), transparent 60%),
+    linear-gradient(rgba(36, 36, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 36, 39, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
 .main-section {
   display: flex;
   flex-direction: column;
   text-align: center;
   gap: 10px;
-  margin-top: 160px;
-  padding: 0 24px 80px;
+  margin-top: 0;
+  padding: 160px 24px 80px;
 }
 
 .main-section h1 {
@@ -1283,8 +1296,8 @@ footer a:focus-visible {
   }
 
   .main-section {
-    margin-top: 128px;
-    padding: 0 24px 56px;
+    margin-top: 0;
+    padding: 128px 24px 56px;
   }
 
   .main-section h1 {
@@ -1408,7 +1421,8 @@ footer a:focus-visible {
 
   .main-section {
     gap: 8px;
-    margin-top: 136px;
+    margin-top: 0;
+    padding-top: 136px;
   }
 
   .main-section h1 {
@@ -1513,8 +1527,8 @@ footer a:focus-visible {
   }
 
   .main-section {
-    margin-top: 128px;
-    padding: 0 16px 48px;
+    margin-top: 0;
+    padding: 128px 16px 48px;
   }
 
   .main-section h1 {

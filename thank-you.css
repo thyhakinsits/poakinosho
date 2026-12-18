@@ -2,11 +2,19 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  list-style-type: none;
   text-decoration: none;
 }
+
 body {
-  background-color: #f5f2ea;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Space Grotesk", sans-serif;
+  background-color: rgb(20, 20, 23);
+  color: #ffffff;
 }
+
 header {
   font-family: "Space Grotesk", sans-serif;
   display: flex;
@@ -17,12 +25,12 @@ header {
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: 85%;
-  max-width: 1200px;
+  width: calc(100% - 96px);
+  max-width: 1280px;
   z-index: 1000;
   padding: 15px 36px;
   border-radius: 15px;
-  background-color: rgba(250, 250, 249, 0.75);
+  background-color: rgba(250, 250, 249, 0.9);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -40,104 +48,253 @@ header {
   color: #000000;
 }
 
-.thank-you {
-  min-height: 90vh;
+main {
+  flex: 1;
   display: flex;
-  flex-direction: column;
+  background-image:
+    radial-gradient(620px circle at 85% 0%, rgba(252, 172, 81, 0.22), transparent 65%),
+    radial-gradient(520px circle at 5% 100%, rgba(252, 172, 81, 0.1), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+.thank-you {
+  flex: 1;
+  display: flex;
   justify-content: center;
   align-items: center;
+  padding: 140px 24px 72px;
+}
+
+.thank-you > div {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  gap: 14px;
-  padding: 130px 24px 60px;
+  gap: 16px;
+  padding: 48px 40px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.thank-you > div > i {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: rgba(252, 172, 81, 0.14);
+  border: 1px solid rgba(252, 172, 81, 0.5);
+  color: rgb(252, 172, 81);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.thank-you > div > i::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid rgba(252, 172, 81, 0.6);
+  opacity: 0;
 }
 
 .thank-you h1 {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-family: "Firjar", sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 1.4px;
-  color: rgb(36, 36, 39);
-  background-color: rgba(252, 172, 81, 0.25);
-  border: 1px solid rgba(252, 172, 81, 0.5);
+  color: rgb(252, 172, 81);
+  background-color: rgba(252, 172, 81, 0.12);
+  border: 1px solid rgba(252, 172, 81, 0.4);
   padding: 6px 14px;
   border-radius: 999px;
 }
 
-.thank-you h1 i {
-  color: rgb(252, 172, 81);
-}
-
 .thank-you h2 {
-  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(30px, 5vw, 50px);
   line-height: 1.2;
   font-weight: 500;
-  color: rgb(36, 36, 39);
-  max-width: 720px;
+  max-width: 560px;
 }
 
-.thank-you .h1 {
+.h1 {
   color: rgb(252, 172, 81);
 }
 
 .thank-you p {
-  font-family: "Space Grotesk", sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  color: #4b5563;
-  max-width: 440px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 460px;
 }
 
-.thank-you .main-section-btn {
+.thank-you ol {
+  width: 100%;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 14px;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  text-align: left;
 }
 
-.thank-you .main-section-btn a {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 13px;
+.thank-you li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.thank-you li i {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: rgba(252, 172, 81, 0.14);
+  border: 1px solid rgba(252, 172, 81, 0.4);
+  color: rgb(252, 172, 81);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.thank-you li strong {
+  display: block;
+  font-size: 15px;
   font-weight: 500;
+}
+
+.thank-you li span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.thank-you > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.thank-you > div > div a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 8px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-.thank-you .view-project {
-  background-color: rgb(36, 36, 39);
+.thank-you > div > div a:first-child {
+  background-color: rgb(252, 172, 81);
+  color: rgb(36, 36, 39);
+  box-shadow: 0 6px 16px rgba(252, 172, 81, 0.25);
+}
+
+.thank-you > div > div a:last-child {
   color: #ffffff;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.thank-you .main-section-btn a:hover {
+.thank-you > div > div a:hover {
   transition: transform 0.1s ease-out;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+  transform: translateY(-3px);
 }
 
-.thank-you .main-section-btn a:active {
+.thank-you > div > div a:active {
   transform: scale(0.97);
   transition: transform 0.08s ease-out;
 }
 
+footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: rgb(24, 24, 27);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .logo-name a:focus-visible,
-.thank-you .main-section-btn a:focus-visible {
+.thank-you a:focus-visible {
   outline: 2px solid rgb(252, 172, 81);
   outline-offset: 3px;
 }
 
-@media (min-width: 1200px) {
-  .thank-you {
-    padding: 140px 40px 72px;
-    gap: 16px;
+@media (prefers-reduced-motion: no-preference) {
+  .thank-you > div {
+    animation: rise 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
   }
 
+  .thank-you > div > i {
+    animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
+  }
+
+  .thank-you > div > i::after {
+    animation: ring 2.4s ease-out 0.9s infinite;
+  }
+
+  .thank-you li {
+    animation: rise 0.6s ease-out backwards;
+  }
+
+  .thank-you li:nth-child(1) { animation-delay: 0.5s; }
+  .thank-you li:nth-child(2) { animation-delay: 0.65s; }
+  .thank-you li:nth-child(3) { animation-delay: 0.8s; }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes ring {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+}
+
+@media (min-width: 1200px) {
   .thank-you h2 {
     font-size: 54px;
   }
@@ -169,7 +326,10 @@ header {
 
   .thank-you {
     padding: 110px 20px 48px;
-    gap: 12px;
+  }
+
+  .thank-you > div {
+    padding: 40px 28px;
   }
 
   .thank-you h2 {
@@ -182,6 +342,18 @@ header {
 }
 
 @media (max-width: 480px) {
+  .thank-you > div {
+    gap: 14px;
+    padding: 32px 20px;
+    border-radius: 22px;
+  }
+
+  .thank-you > div > i {
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+  }
+
   .thank-you h1 {
     font-size: 12px;
     padding: 5px 12px;
@@ -191,14 +363,33 @@ header {
     font-size: 28px;
   }
 
-  .thank-you .main-section-btn a {
-    padding: 8px 14px;
-    font-size: 12.5px;
+  .thank-you > div > div {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 360px) {
+  .thank-you {
+    padding: 100px 12px 40px;
+  }
+
+  .thank-you > div {
+    padding: 28px 16px;
+  }
+
+  .thank-you h2 {
+    font-size: 25px;
+  }
+
+  .thank-you li {
+    padding: 12px;
+    gap: 12px;
   }
 }
 
 @media (hover: none) {
-  .thank-you .main-section-btn a:hover {
+  .thank-you > div > div a:hover {
     transform: none;
   }
 }
