@@ -29,6 +29,14 @@
 
 <body>
 
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <p class="splash-mark">THYHAKINS</p>
+      <p class="splash-sub">HTML / CSS Web Developer</p>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
   <header>
     <div class="logo">
       <p class="logo-name"><a href="index.html">THYHAKINS</a></p>
@@ -53,7 +61,7 @@
 
     <section id="home" class="main-section">
       <h1><span>HTML / CSS WEB DEVELOPER</span></h1>
-      <h2>Frontend development.<br> <span class="h1">Responsive layouts.</span> <br> Seamless translation.</h2>
+      <h2>Frontend development<br> Seamless translation.</h2>
       <p>Lagos, Nigeria <i class="ri-map-pin-line"></i></p>
 
       <div class="main-section-btn">
@@ -97,7 +105,7 @@
         <h2><span>Precious Akinosho</span></h2>
         <h3>HTML / CSS Web Developer</h3>
         <h1>Clarity and Every Screen.</h1>
-      <p>I’m Precious Akinosho, a Frontend Developer. I build custom websites from scratch and translate designs into clean, usable code with close attention to layout and detail.</p>
+      <p>Frontend Developer in building custom websites from scratch and translate designs into clean, usable code with close attention to layout and detail.</p>
 
         <div>
           <a href="#services">Explore Services <i class="fa-solid fa-layer-group"></i></a>
@@ -290,6 +298,30 @@
         document.getElementById("nav-toggle").checked = false;
       });
     });
+  </script>
+
+  <script>
+    (function () {
+      const splash = document.getElementById("splash");
+      if (!splash) return;
+
+      if (sessionStorage.getItem("thyhakins_splash_seen")) {
+        splash.remove();
+        return;
+      }
+
+      const hideSplash = () => {
+        sessionStorage.setItem("thyhakins_splash_seen", "1");
+        splash.classList.add("is-hidden");
+        window.setTimeout(() => splash.remove(), 500);
+      };
+
+      window.addEventListener("load", () => {
+        window.setTimeout(hideSplash, 5000);
+      });
+
+      window.setTimeout(hideSplash, 6500);
+    })();
   </script>
 </body>
 
