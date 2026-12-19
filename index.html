@@ -194,7 +194,7 @@
           <div><i class="fa-solid fa-wand-magic-sparkles"></i></div>
           <h5>01</h5>
           <h3>Design to Code</h3>
-          <p>Figma files, mockups and screenshots translated into pixel-accurate HTML and CSS.</p>
+          <p>Figma files / PSD, mockups and screenshots translated into pixel-accurate HTML and CSS.</p>
         </div>
 
         <div class="do-card">
@@ -298,19 +298,12 @@
       });
     });
   </script>
-
-  <script>
+<script>
     (function () {
       const splash = document.getElementById("splash");
       if (!splash) return;
 
-      if (sessionStorage.getItem("thyhakins_splash_seen")) {
-        splash.remove();
-        return;
-      }
-
       const hideSplash = () => {
-        sessionStorage.setItem("thyhakins_splash_seen", "1");
         splash.classList.add("is-hidden");
         window.setTimeout(() => splash.remove(), 500);
       };
