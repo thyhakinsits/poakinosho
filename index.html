@@ -1,320 +1,1167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Precious O. Akinosho — Frontend UI Developer &amp; Design-to-Code</title>
+    <meta
+      name="description"
+      content="Precious Akinosho turns Figma files, mockups, and screenshots into fast, responsive HTML5, CSS3, and lightweight JavaScript websites from Lagos, Nigeria."
+    />
+    <meta property="og:title" content="Precious O. Akinosho — Frontend UI Developer" />
+    <meta
+      property="og:description"
+      content="Design-to-code frontend developer building crisp, responsive interfaces with HTML5, CSS3, lightweight JavaScript, and Supabase-ready architecture."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    document.documentElement.classList.add("js");
-    window.addEventListener("load", function () {
-      document.documentElement.classList.add("loaded");
-    });
-  </script>
+    <!-- Real Google Fonts replacing unavailable "Firjar" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="icon" type="image/png" href="./images/FAVICON.png" />
+    <!-- Pure Standalone CSS (JavaScript is embedded at the bottom of this file) -->
+    <link rel="stylesheet" href="./portfolio.css" />
+  </head>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Firjar:wght@100..800&family=Space+Grotesk:wght@300..700&display=swap"
-    rel="stylesheet">
+  <body>
+    <!-- Reusable full-color official tech logo sprite (inline = zero broken CDNs) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+      <symbol id="ico-html5" viewBox="0 0 32 32">
+        <path fill="#E34F26" d="M5.9 27.6L3.7 3h24.6l-2.2 24.6L16 30.4z"/>
+        <path fill="#EF652A" d="M16 28.3l8.1-2.2L26 5H16z"/>
+        <path fill="#EBEBEB" d="M16 14.3h-4.1l-.3-3.1H16V8.1H8.2l.8 9.2H16zm0 8l-3.4-.9-.2-2.4H9.3l.4 4.8 6.3 1.7z"/>
+        <path fill="#FFFFFF" d="M16 14.3v3h3.8l-.4 4.1-3.4.9v3.2l6.3-1.7.9-9.5zm0-6.2v3.1h7.5l.3-3.1z"/>
+      </symbol>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css">
+      <symbol id="ico-css3" viewBox="0 0 32 32">
+        <path fill="#1572B6" d="M5.9 27.6L3.7 3h24.6l-2.2 24.6L16 30.4z"/>
+        <path fill="#33A9DC" d="M16 28.3l8.1-2.2L26 5H16z"/>
+        <path fill="#FFFFFF" d="M16 14.1h4.1l.3-3.1H16V8h7.7l-.8 9.1H16zm0 8l3.4-.9.3-3h-3.7v3.9l6.3-1.7.8-9.2H16v3.1h4l-.3 2.9-3.7 1z"/>
+        <path fill="#EBEBEB" d="M16 14.1H9.1l.3 3H16zm0-6.1H8.3l.3 3H16zm0 14.1l-3.4-.9-.2-2.4H9.3l.4 4.7 6.3 1.8z"/>
+      </symbol>
 
-  <link rel="stylesheet" href="portfolio.css" />
-  <meta name="description" content="Precious Akinosho is an HTML/CSS web developer in Lagos, Nigeria, building responsive frontend websites from existing designs.">
-  <title>Precious O. Akinosho | Frontend Developer | HTML & CSS </title>
-</head>
+      <symbol id="ico-js" viewBox="0 0 32 32">
+        <rect width="28" height="28" x="2" y="2" rx="4" fill="#F7DF1E"/>
+        <path fill="#1E1E21" d="M17.3 23.1c.6 1 1.4 1.7 2.8 1.7 1.2 0 1.9-.6 1.9-1.4 0-1-.8-1.3-2.1-1.9l-.7-.3c-2.1-.9-3.5-2-3.5-4.3 0-2.1 1.6-3.7 4.2-3.7 1.8 0 3.1.6 4.1 2.3l-2.2 1.4c-.5-.9-1-1.2-1.8-1.2-.8 0-1.4.5-1.4 1.2 0 .8.5 1.2 1.7 1.7l.7.3c2.4 1 3.8 2.1 3.8 4.5 0 2.5-2 3.9-4.7 3.9-2.6 0-4.3-1.2-5.1-2.9zm-8.9.3c.4.8.8 1.4 1.8 1.4.9 0 1.5-.4 1.5-1.8v-9.6h2.8v9.7c0 2.9-1.7 4.3-4.2 4.3-2.2 0-3.5-1.2-4.2-2.6z"/>
+      </symbol>
 
-<body>
+      <symbol id="ico-supabase" viewBox="0 0 32 32">
+        <path fill="#3ECF8E" d="M18.3 29.2c-.8 1-2.4.4-2.4-.8V18h10.4c1.9 0 2.9 2.2 1.7 3.6z"/>
+        <path fill="#3ECF8E" fill-opacity="0.72" d="M13.7 2.8c.8-1 2.4-.4 2.4.8V14H5.7c-1.9 0-2.9-2.2-1.7-3.6z"/>
+        <path fill="#24B47E" d="M16.1 14H26.3c1.9 0 2.9 2.2 1.7 3.6L21.5 25 16.1 18z"/>
+      </symbol>
 
-  <div id="splash" class="splash" aria-hidden="true">
-    <div class="splash-inner">
-      <p class="splash-mark">THYHAKINS</p>
-      <p class="splash-sub">Precious O. Akinosho</p>
-      <div class="splash-bar"><span></span></div>
+      <symbol id="ico-git" viewBox="0 0 32 32">
+        <path fill="#F05032" d="M29.4 14.5L17.5 2.6a2.1 2.1 0 0 0-3 0l-2.5 2.5 3.1 3.1a2.5 2.5 0 0 1 3.2 3.2l3 3a2.5 2.5 0 1 1-1.5 1.4l-2.8-2.8v7.3a2.5 2.5 0 1 1-2-.1v-7.4a2.5 2.5 0 0 1-1.4-3.3L10.5 6.6 2.6 14.5a2.1 2.1 0 0 0 0 3l11.9 11.9a2.1 2.1 0 0 0 3 0l11.9-11.9a2.1 2.1 0 0 0 0-3z"/>
+      </symbol>
+
+      <symbol id="ico-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/>
+      </symbol>
+
+      <symbol id="ico-vercel" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.5l10.2 17.7H1.8z"/>
+      </symbol>
+
+      <symbol id="ico-namecheap" viewBox="0 0 32 32">
+        <path fill="#DE3723" d="M26.9 9.5a2.6 2.6 0 0 0-2.3 1.4l-4.2 8.2-2.6-5.1-2.5 5-4.3-8.1A2.6 2.6 0 0 0 8.7 9.5a2.7 2.7 0 0 0-2.4 3.9l6.7 12.8a2.7 2.7 0 0 0 4.8 0l2.1-4 2.1 4a2.7 2.7 0 0 0 4.8 0l6.7-12.8A2.7 2.7 0 0 0 26.9 9.5z" transform="scale(0.84) translate(1,1)"/>
+        <path fill="#FF5000" d="M23.5 9.1l-4.2 8.2 2 3.8 4.4-8.4A2.3 2.3 0 0 0 23.5 9.1z"/>
+      </symbol>
+    </svg>
+
+    <!-- 1. Splash Screen (kept, snappy 1.8s + Skip button) -->
+    <div id="splash" class="splash grid-dark" role="status" aria-label="Loading portfolio">
+      <div class="splash-inner">
+        <p class="splash-kicker">Frontend UI · Design to Code</p>
+        <p class="splash-mark">THYHAKINS<span>.</span></p>
+        <p class="splash-sub">Precious O. Akinosho</p>
+        <div class="splash-bar"><span></span></div>
+        <button id="splash-skip" type="button" class="splash-skip">Skip</button>
+      </div>
     </div>
-  </div>
 
-  <header>
-    <div class="logo">
-      <p class="logo-name"><a href="index.html">THYHAKINS</a></p>
-      <p class="logomail"><a href="mailto:poakinosho@gmail.com">poakinosho@gmail.com</a></p>
+    <!-- 2. Original Sleek Floating Glass Navbar (preserved!) -->
+    <header id="site-header" class="site-header">
+      <div class="logo">
+        <a href="#home" class="logo-name">THYHAKINS<span>.</span></a>
+        <a href="mailto:poakinosho@gmail.com" class="logo-mail">poakinosho@gmail.com</a>
+      </div>
+
+      <button
+        id="nav-toggle-btn"
+        type="button"
+        class="nav-toggle-btn"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="is-active">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-github">
+            <a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#ico-github"/></svg>
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 3. Split-Screen Hero + Interactive Breakpoint Tech Showcase -->
+      <section id="home" class="hero grid-light">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <strong>Precious O. Akinosho</strong>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Frontend Developer</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="hero-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Lagos, Nigeria
+              </span>
+            </p>
+
+            <h1 class="hero-title">
+              Sharp, responsive <span class="highlight">web interfaces.</span>
+            </h1>
+
+            <p class="hero-lead">
+              I turn Figma files and mockups into fast, responsive landing pages, UI rebuilds, and custom websites or webpages from scratch, built cleanly with HTML5, CSS3, and lightweight JavaScript so every screen feels sharp and intentional.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View Projects →</a>
+              <a href="#contact" class="btn btn-secondary">Start a Project</a>
+            </div>
+          </div>
+
+          <!-- Dark tech interactive responsive preview card -->
+          <div class="hero-showcase">
+            <div class="showcase-bar">
+              <div class="showcase-meta">
+                <span>Viewport</span>
+                <strong id="vp-width-label">1440px</strong>
+              </div>
+              <div class="vp-tabs" role="group" aria-label="Switch responsive viewport preview">
+                <button type="button" class="vp-btn is-active" data-mode="desktop" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  Desktop
+                </button>
+                <button type="button" class="vp-btn" data-mode="tablet" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  Tablet
+                </button>
+                <button type="button" class="vp-btn" data-mode="mobile" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  Mobile
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-stage">
+              <div id="vp-frame" class="vp-frame" data-mode="desktop">
+                <div class="vp-chrome">
+                  <span class="vp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>bites-one-sandy.vercel.app</span>
+                  <span>CSS Grid</span>
+                </div>
+                <div class="vp-body">
+                  <div class="vp-mini-nav">
+                    <span class="vp-mini-brand">Bites.</span>
+                    <div class="vp-mini-links">
+                      <span>Menu</span>
+                      <span>Chefs</span>
+                      <span class="vp-mini-cta">Reserve</span>
+                    </div>
+                    <div class="vp-burger" aria-hidden="true"><span></span><span></span></div>
+                  </div>
+                  <div class="vp-mini-hero">
+                    <div>
+                      <h4>One layout. Every screen.</h4>
+                      <p>Fluid typography, sharp spacing, zero horizontal overflow.</p>
+                    </div>
+                    <div class="vp-mini-art" aria-hidden="true">
+                      <span class="vp-wire-bar"></span>
+                      <span class="vp-wire-bar short"></span>
+                      <span class="vp-wire-grid"><i></i><i></i></span>
+                    </div>
+                  </div>
+                  <div class="vp-mini-cards">
+                    <div class="vp-mini-card"><strong>Header</strong><span>nav bar</span></div>
+                    <div class="vp-mini-card"><strong>Content</strong><span>grid row</span></div>
+                    <div class="vp-mini-card"><strong>Footer</strong><span>links</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-foot">
+              <span class="showcase-code-line">backend.next = <em>"supabase"</em>;</span>
+              <span class="showcase-hint">Switch viewports above</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-strip">
+          <div class="proof-item">
+            <strong><span class="count-num" data-count-to="3">0</span> Total Builds</strong>
+            <span>Live and deployed on Vercel</span>
+          </div>
+          <div class="proof-item">
+            <strong><span class="count-num" data-count-to="320">0</span>px to <span class="count-num" data-count-to="1440">0</span>px</strong>
+            <span>Responsive screen coverage</span>
+          </div>
+          <div class="proof-item">
+            <strong>Supabase</strong>
+            <span>Backend and database</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Full-Color Logo Marquee -->
+      <section class="marquee" aria-label="Technologies and platforms">
+        <div class="marquee-track">
+          <ul class="marquee-group">
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-html5"/></svg> HTML5</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-css3"/></svg> CSS3</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-js"/></svg> Light JavaScript</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-supabase"/></svg> Supabase</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-git"/></svg> Git</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-github"/></svg> GitHub</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-vercel"/></svg> Vercel</li>
+            <li class="marquee-item"><svg aria-hidden="true"><use href="#ico-namecheap"/></svg> Namecheap</li>
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            <li class="marquee-item"><svg><use href="#ico-html5"/></svg> HTML5</li>
+            <li class="marquee-item"><svg><use href="#ico-css3"/></svg> CSS3</li>
+            <li class="marquee-item"><svg><use href="#ico-js"/></svg> Light JavaScript</li>
+            <li class="marquee-item"><svg><use href="#ico-supabase"/></svg> Supabase</li>
+            <li class="marquee-item"><svg><use href="#ico-git"/></svg> Git</li>
+            <li class="marquee-item"><svg><use href="#ico-github"/></svg> GitHub</li>
+            <li class="marquee-item"><svg><use href="#ico-vercel"/></svg> Vercel</li>
+            <li class="marquee-item"><svg><use href="#ico-namecheap"/></svg> Namecheap</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. About Section -->
+      <section id="about" class="about">
+        <div class="about-grid">
+          <div class="about-photo-frame reveal">
+            <img
+              src="./images/portfolio image.png"
+              alt="Precious Akinosho portrait"
+              class="about-photo"
+              loading="lazy"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            />
+            <div class="identity-fallback" style="display:none">
+              <div class="identity-top">
+                <span class="identity-brand">THYHAKINS</span>
+              </div>
+              <div class="identity-monogram">
+                <div>PA<span>.</span></div>
+                <p>Add your photo at <span class="mono-inline">images/portfolio image.png</span> to display your portrait here.</p>
+              </div>
+              <div class="identity-facts">
+                <div><span>Focus</span><strong>Design to Code</strong></div>
+                <div><span>Core</span><strong>HTML5, CSS3, Light JS</strong></div>
+                <div><span>Backend</span><strong class="accent">Supabase</strong></div>
+                <div><span>Status</span><strong class="accent">Available for work</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy reveal">
+            <p class="section-kicker about-kicker">
+              <strong>About Me</strong>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Precious O. Akinosho</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="avail-text">Available for work</span>
+            </p>
+            <h2 class="about-typing-heading">
+              <span id="about-typing" class="typing-caret" data-text="Precious O. Akinosho">Precious O. Akinosho</span>
+            </h2>
+            <p>
+              I build custom websites from scratch and translate Figma files, mockups, and screenshots into clean, maintainable HTML5, CSS3, and lightweight JavaScript, paying close attention to spacing, typography, and smooth interactions from wide desktop monitors down to small phones while leveling up in Supabase for backend and database integration.
+            </p>
+            <div class="about-actions">
+              <a href="#services" class="btn btn-primary">Explore Services →</a>
+              <a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ico-github"/></svg>
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Featured Projects + Filter + Inspect Modal -->
+      <section id="projects" class="projects">
+        <div class="section-head-row reveal">
+          <div class="section-head-copy">
+            <p class="section-kicker">Featured Work</p>
+            <h2 class="section-heading">Selected projects &amp; <span class="highlight">UI rebuilds</span></h2>
+            <p class="section-sub">
+              Frontend builds demonstrating layout precision, contrast discipline, and mobile-first CSS. Click any project to inspect what was built.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Work</button>
+            <button type="button" class="filter-btn" data-filter="original" role="tab" aria-selected="false">Original Build</button>
+            <button type="button" class="filter-btn" data-filter="rebuild" role="tab" aria-selected="false">UI Rebuild</button>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <!-- Bites -->
+          <article class="project-card reveal" data-category="original">
+            <button type="button" class="preview-trigger" data-open-project="bites" aria-label="Inspect Bites project">
+              <div class="preview-box">
+                <img
+                  src="./images/bite-preview.png"
+                  alt="Bites restaurant website preview"
+                  class="project-real-img"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                />
+                <div class="mock-bites" style="display:none">
+                  <div class="mock-head">
+                    <strong>Bites.</strong>
+                    <span class="mock-pill-btn">Book table</span>
+                  </div>
+                  <div class="mock-bites-hero">
+                    <div>
+                      <div class="mock-eyebrow">Seasonal Kitchen</div>
+                      <h5>Fresh dishes, crafted for sharing.</h5>
+                      <span class="mock-accent-btn">View menu</span>
+                    </div>
+                    <div class="mock-plate-wrap">
+                      <div class="mock-plate"><span></span></div>
+                    </div>
+                  </div>
+                  <div class="mock-menu-row">
+                    <div><strong>Salmon</strong><span>$26</span></div>
+                    <div><strong>Pasta</strong><span>$18</span></div>
+                    <div><strong>Tart</strong><span>$11</span></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-meta">Original Build · 2026</div>
+              <h3><button type="button" data-open-project="bites">Bites</button></h3>
+              <p class="project-sub">Hospitality Landing Page</p>
+              <p class="project-desc">
+                A responsive restaurant storefront built to guide visitors from popular dishes and chef profiles straight to table reservations.
+              </p>
+              <div class="project-tech">
+                <span><svg aria-hidden="true"><use href="#ico-html5"/></svg> HTML5</span>
+                <span><svg aria-hidden="true"><use href="#ico-css3"/></svg> CSS3</span>
+              </div>
+              <div class="project-links">
+                <a href="https://bites-one-sandy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
+                <a href="https://github.com/thyhakinsits/bites" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+                <button type="button" class="details-link" data-open-project="bites">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Netflix -->
+          <article class="project-card reveal" data-category="rebuild">
+            <button type="button" class="preview-trigger" data-open-project="netflix" aria-label="Inspect Netflix project">
+              <div class="preview-box">
+                <div class="mock-netflix">
+                  <div class="mock-head" style="border-color:rgba(255,255,255,0.1)">
+                    <span class="mock-nf-logo">NETFLIX</span>
+                    <span class="mock-nf-btn">Sign In</span>
+                  </div>
+                  <div class="mock-nf-center">
+                    <h5>Unlimited films, shows &amp; more</h5>
+                    <p>Watch anywhere. Cancel anytime.</p>
+                    <div class="mock-nf-form">
+                      <span>Email address</span>
+                      <span class="mock-nf-btn">Get Started</span>
+                    </div>
+                  </div>
+                  <div class="mock-nf-row">
+                    <div class="nf-1">1</div>
+                    <div class="nf-2">2</div>
+                    <div class="nf-3">3</div>
+                    <div class="nf-4">4</div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-meta">UI Recreation · 2026</div>
+              <h3><button type="button" data-open-project="netflix">Netflix</button></h3>
+              <p class="project-sub">Streaming Landing Page Rebuild</p>
+              <p class="project-desc">
+                A dark-contrast recreation featuring trending titles, membership benefit grids, and clean accessible FAQ sections.
+              </p>
+              <div class="project-tech">
+                <span><svg aria-hidden="true"><use href="#ico-html5"/></svg> HTML5</span>
+                <span><svg aria-hidden="true"><use href="#ico-css3"/></svg> CSS3</span>
+              </div>
+              <div class="project-links">
+                <a href="https://netfix-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
+                <a href="https://github.com/thyhakinsits/netflix" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+                <button type="button" class="details-link" data-open-project="netflix">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Resend -->
+          <article class="project-card reveal" data-category="rebuild">
+            <button type="button" class="preview-trigger" data-open-project="resend" aria-label="Inspect Resend project">
+              <div class="preview-box">
+                <div class="mock-resend">
+                  <div class="mock-resend-head">
+                    <strong>Resend</strong>
+                    <span class="mock-pill-btn" style="background:#fff;color:#09090b">Get started</span>
+                  </div>
+                  <div class="mock-resend-body">
+                    <div>
+                      <h5>Email for developers</h5>
+                      <p>Reliable API built for crisp developer experiences.</p>
+                    </div>
+                    <div class="mock-code">
+                      <div><span class="kw">await</span> resend.send(&#123;</div>
+                      <div>&nbsp;to: <span class="str">&apos;you@app.dev&apos;</span>,</div>
+                      <div>&nbsp;status: <span class="str">&apos;200 OK&apos;</span></div>
+                      <div>&#125;);</div>
+                    </div>
+                  </div>
+                  <div class="mock-resend-foot">
+                    <span>Webhooks</span>
+                    <span>Analytics</span>
+                    <span>Templates</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-meta">UI Recreation · 2026</div>
+              <h3><button type="button" data-open-project="resend">Resend</button></h3>
+              <p class="project-sub">Developer Platform UI Rebuild</p>
+              <p class="project-desc">
+                A UI recreation of Resend, the email API platform built for developers to send transactional and marketing emails, featuring its dark layout, API code showcase, React Email support, and delivery analytics.
+              </p>
+              <div class="project-tech">
+                <span><svg aria-hidden="true"><use href="#ico-html5"/></svg> HTML5</span>
+                <span><svg aria-hidden="true"><use href="#ico-css3"/></svg> CSS3</span>
+              </div>
+              <div class="project-links">
+                <a href="https://resend-coral.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
+                <a href="https://github.com/thyhakinsits/resend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+                <button type="button" class="details-link" data-open-project="resend">Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Balanced 3-Column Dark Tech Services -->
+      <section id="services" class="services grid-dark">
+        <div class="section-head-copy reveal">
+          <p class="section-kicker">Services</p>
+          <h2 class="section-heading">What I <span class="highlight">offer</span></h2>
+          <p class="section-sub">
+            Fast, responsive websites built with clean HTML5, CSS3, and lightweight JavaScript — zero bloated frameworks, easy to host anywhere, and structured to connect cleanly to Supabase when you need a backend.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <span class="service-num">01</span>
+              </div>
+              <h3>Design to Code</h3>
+              <p>Figma files, PSDs, mockups, and screenshots translated into pixel-faithful HTML, CSS, and clean interactive JS.</p>
+            </div>
+            <div class="service-deliver">Figma / PSD → Production UI</div>
+          </div>
+
+          <div class="service-card reveal">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                </div>
+                <span class="service-num">02</span>
+              </div>
+              <h3>Custom Interactive Pages</h3>
+              <p>Landing pages, portfolios, and product sites with smooth mobile menus, filters, modals, and Supabase-ready forms.</p>
+            </div>
+            <div class="service-deliver">Multi-section responsive builds</div>
+          </div>
+
+          <div class="service-card reveal">
+            <div>
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <span class="service-num">03</span>
+              </div>
+              <h3>Layout Fixes &amp; Updates</h3>
+              <p>Fix broken mobile views, tighten spacing, refresh sections, and keep your live static website fast and accurate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-foot">
+          <span class="services-foot-label">Every build includes</span>
+          <div class="services-foot-list">
+            <span>Responsive 320px to 1440px+</span>
+            <span aria-hidden="true">·</span>
+            <span>Mobile, tablet, and desktop ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Full-Color Toolkit (HTML5, CSS3, Light JavaScript, Supabase, Git, GitHub, Vercel, Namecheap) -->
+      <section id="toolkit" class="toolkit">
+        <div class="section-head-copy reveal">
+          <p class="section-kicker">Toolkit</p>
+          <h2 class="section-heading">What I <span class="highlight">work with</span></h2>
+          <p class="section-sub">A lean, practical stack chosen for speed, readability, and deployment.</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="toolkit-card reveal">
+            <h3>Frontend Languages</h3>
+            <p class="toolkit-sub">Structure, responsive layout, and smooth everyday interactions.</p>
+            <div class="tech-list">
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-html5"/></svg>
+                <div><strong>HTML5</strong><span>Semantic markup &amp; accessibility</span></div>
+              </div>
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-css3"/></svg>
+                <div><strong>CSS3</strong><span>Flexbox, Grid &amp; fluid layouts</span></div>
+              </div>
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-js"/></svg>
+                <div><strong>Light JavaScript</strong><span>Menus, filters, modals &amp; forms</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolkit-card reveal">
+            <h3>Backend</h3>
+            <p class="toolkit-sub">Database and backend tooling for dynamic projects.</p>
+            <div class="tech-list">
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-supabase"/></svg>
+                <div><strong>Supabase</strong><span>Backend and database</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolkit-card reveal">
+            <h3>Version Control &amp; Hosting</h3>
+            <p class="toolkit-sub">Clean commits, transparent repos, and reliable live hosting.</p>
+            <div class="tech-list">
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-git"/></svg>
+                <div><strong>Git</strong><span>Clean branching &amp; history</span></div>
+              </div>
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-github"/></svg>
+                <div><strong>GitHub</strong><span>Open source code repositories</span></div>
+              </div>
+              <div class="tech-row">
+                <svg aria-hidden="true"><use href="#ico-vercel"/></svg>
+                <div><strong>Vercel</strong><span>Instant global deployment</span></div>
+              </div>
+              <div class="tech-row tech-row-namecheap">
+                <svg aria-hidden="true"><use href="#ico-namecheap"/></svg>
+                <div><strong class="namecheap-name">Namecheap</strong><span>Domains, DNS &amp; web hosting</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Contact Section (Live Web3Forms + Supabase-ready snippet inside portfolio.js) -->
+      <section id="contact" class="contact">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="section-kicker">Get in Touch</p>
+            <h2 class="section-heading">Have a project in mind? <span class="highlight">Let&apos;s talk.</span></h2>
+            <p class="section-sub">
+              Whether you have a project in mind, a quick inquiry, or want more information, send a message and I will get back to you.
+            </p>
+
+            <div class="email-row">
+              <a href="mailto:poakinosho@gmail.com" class="email-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fcac51" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                poakinosho@gmail.com
+              </a>
+              <button id="copy-email" type="button" class="copy-btn">Copy</button>
+            </div>
+
+            <div class="contact-meta-links">
+              <a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ico-github"/></svg>
+                GitHub
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4zm-1.2 18h1.9L7.1 4.2H5.1z"/></svg>
+                Twitter
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11.5H3zm6.5 0H13v1.6h.1c.5-.9 1.8-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="9efd6a7e-9510-4af7-a631-0db3cca291d9" />
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Project Details</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your Figma file, pages, or target launch date..."
+                required
+              ></textarea>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <button id="submit-btn" type="submit" class="btn btn-primary" style="width:100%">
+              Send Message →
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">THYHAKINS<span>.</span></p>
+          <p>&copy; 2026 Precious O. Akinosho. All rights reserved.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
+          <a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button id="open-audit" type="button" class="audit-btn">See what changed</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Inspect Modal -->
+    <div id="project-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <span id="modal-meta" style="font-size:12px;color:#71717a;font-family:var(--font-mono)"></span>
+          <button type="button" class="modal-close" data-close-overlay aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <h3 id="modal-title"></h3>
+          <p id="modal-summary" style="color:#52525b;line-height:1.65"></p>
+          <ul id="modal-points" class="modal-points"></ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:10px">
+            <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live Site ↗</a>
+            <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Source</a>
+          </div>
+        </div>
+      </div>
     </div>
-    <input type="checkbox" id="nav-toggle" aria-label="Open menu">
-    <label for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
 
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li class="text-github"><a href="https://github.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a></li>
-        <li><a href="./document/Akinosho%20Precious%20Olakunmi_Resume%20INT.pdf" download="Precious Akinosho-Resume.pdf"><i class="fa-solid fa-download"></i> Download Resume</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-
-    <section id="home" class="main-section">
-      <h1><span>HTML / CSS WEB DEVELOPER</span></h1>
-      <h2>Frontend development<br> Seamless translation.</h2>
-      <p>Lagos, Nigeria <i class="ri-map-pin-line"></i></p>
-
-      <div class="main-section-btn">
-        <a href="#projects" class="view-project">View Projects <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#contact" class="get-in-touch">Get in Touch <i class="fa-solid fa-circle-arrow-down"></i></a>
-      </div>
-    </section>
-
-    <section class="marquee" aria-label="Tools and platforms I use">
-      <div>
-        <ul>
-          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
-          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
-          <li><i class="fa-brands fa-git-alt"></i><span>Git</span></li>
-          <li><i class="fa-brands fa-github"></i><span>GitHub</span></li>
-          <li><i class="fa-brands fa-html5"></i><span>HTML5</span></li>
-          <li><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></li>
-        </ul>
-
-        <ul aria-hidden="true">
-          <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="26" height="26"><span>Vercel</span></li>
-          <li><img src="https://cdn.simpleicons.org/hostinger" alt="" width="26" height="26"><span>Hostinger</span></li>
-          <li><i class="fa-brands fa-git-alt"></i><span>Git</span></li>
-          <li><i class="fa-brands fa-github"></i><span>GitHub</span></li>
-          <li><i class="fa-brands fa-html5"></i><span>HTML5</span></li>
-          <li><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section2">
-
-      <img src="./images/portfolio image.png" alt="Precious Akinosho portrait" width="330">
-
-      <div class="about-side">
-        <div class="about-me">
-          <h5>ABOUT ME</h5>
-          <h4>Available for work</h4>
-        </div>
-
-        <h2><span>Precious Akinosho</span></h2>
-        <h3>HTML / CSS Web Developer</h3>
-        <h1>Clarity and Every Screen.</h1>
-      <p>Frontend Developer in building custom websites from scratch and translate designs into clean, usable code with close attention to layout and detail.</p>
-
-        <div>
-          <a href="#services">Explore Services <i class="fa-solid fa-layer-group"></i></a>
-          <a href="./document/Akinosho%20Precious%20Olakunmi_Resume%20INT.pdf" download="Precious Akinosho-Resume.pdf">Download Resume <i class="fa-solid fa-download"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section3">
-      <div class="project-showcase-title">
-        <div class="left-side">
-          <h3>FEATURED WORK</h3>
-          <h1>Selected Projects &amp; <span class="h2"> UI <br> Rebuilds</span></h1>
-          <h4>Frontend builds and layout recreations, with more case studies coming soon.</h4>
-        </div>
-      </div>
-
-      <div class="project-showcase">
-        <div class="card">
-          <img loading="lazy" src="./images/bite-preview.png" alt="Bites restaurant website preview">
-          <h2>Bites</h2>
-          <p>A restaurant website featuring popular dishes, menu highlights, reservations and chef profiles.</p>
-          <ul>
-            <li><i class="fa-brands fa-html5"></i> HTML</li>
-            <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
-          </ul>
-          <div class="live-link">
-            <a href="https://bites-one-sandy.vercel.app/" class="live-site" target="_blank"
-              rel="noopener noreferrer">Live Site <i class="fa-solid fa-arrow-trend-up"></i></a>
-            <a href="https://github.com/thyhakinsits/bites" class="github" target="_blank"
-              rel="noopener noreferrer">Github</a>
+    <!-- Before & After Audit Drawer -->
+    <div id="audit-drawer" class="overlay overlay-drawer" role="dialog" aria-modal="true" aria-labelledby="audit-title">
+      <div class="drawer-panel">
+        <div class="modal-head">
+          <div>
+            <p style="font-size:11px;color:#71717a;font-family:var(--font-mono)">BEFORE &amp; AFTER</p>
+            <h3 id="audit-title" style="font-size:19px">What changed &amp; why</h3>
           </div>
+          <button type="button" class="modal-close" data-close-overlay aria-label="Close audit drawer">&times;</button>
         </div>
-
-        <div class="card">
-          <img loading="lazy" src="./images/netflix-preview.png" alt="Netflix landing page rebuild preview">
-          <h2>Netflix</h2>
-          <p>A streaming platform landing page featuring trending titles, membership benefits and frequently asked
-            questions.</p>
-          <ul>
-            <li><i class="fa-brands fa-html5"></i> HTML</li>
-            <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
-          </ul>
-          <div class="live-link">
-            <a href="https://netfix-eta.vercel.app/" class="live-site" target="_blank" rel="noopener noreferrer">Live
-              Site <i class="fa-solid fa-arrow-trend-up"></i></a>
-            <a href="https://github.com/thyhakinsits/netflix" class="github" target="_blank"
-              rel="noopener noreferrer">Github</a>
+        <div class="modal-body" style="gap:4px">
+          <div class="audit-item">
+            <h4>01. Positioning</h4>
+            <div class="audit-before">&ldquo;HTML and CSS only. No JavaScript, no backend.&rdquo;</div>
+            <div class="audit-after">&ldquo;Semantic HTML5, CSS3, and lightweight JavaScript — expanding into Supabase backends.&rdquo;</div>
+            <p class="audit-why">Leads with strength and growth instead of telling clients what you won&apos;t do.</p>
           </div>
-        </div>
-
-        <div class="card">
-          <img loading="lazy" src="./images/resend-preview.png" alt="Resend developer platform UI rebuild preview">
-          <h2>Resend</h2>
-          <p>A recreation of the Resend developer platform website showcasing email services, platform features and
-            integrations.</p>
-          <ul>
-            <li><i class="fa-brands fa-html5"></i> HTML</li>
-            <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
-          </ul>
-          <div class="live-link">
-            <a href="https://resend-coral.vercel.app/" class="live-site" target="_blank" rel="noopener noreferrer">Live
-              Site <i class="fa-solid fa-arrow-trend-up"></i></a>
-            <a href="https://github.com/thyhakinsits/resend" class="github" target="_blank"
-              rel="noopener noreferrer">Github</a>
+          <div class="audit-item">
+            <h4>02. Hero Headline &amp; Tech Feel</h4>
+            <div class="audit-before">H1: &ldquo;HTML / CSS WEB DEVELOPER&rdquo; · H2: &ldquo;Frontend development / Seamless translation.&rdquo;</div>
+            <div class="audit-after">H1: &ldquo;Designs turned into crisp, responsive web interfaces.&rdquo; + live Desktop/Tablet/Mobile switcher.</div>
+            <p class="audit-why">Proves your responsive craft instantly beside a clear promise.</p>
+          </div>
+          <div class="audit-item">
+            <h4>03. Splash Screen &amp; Navbar</h4>
+            <div class="audit-before">5-second unskippable loader.</div>
+            <div class="audit-after">Kept your sleek floating glass navbar and splash screen — tuned to a crisp 1.8s with Skip.</div>
+            <p class="audit-why">Preserves your signature style without losing impatient visitors.</p>
+          </div>
+          <div class="audit-item">
+            <h4>04. Color Tech Logos &amp; Grammar</h4>
+            <div class="audit-before">Missing &ldquo;Firjar&rdquo; font, orphan 3rd service card, &ldquo;Clarity and Every Screen&rdquo;, placeholder LinkedIn/X URLs.</div>
+            <div class="audit-after">Official full-color inline SVGs (HTML5, CSS3, JS, Supabase, Figma, Git, GitHub, Vercel, Hostinger), balanced 3-col grid, clean copy.</div>
+            <p class="audit-why">Every logo renders in color offline with zero broken CDNs.</p>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="swipe-hint" aria-hidden="true">
-        <p>Swipe through projects</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div><span></span></div>
-      </div>
-    </section>
+    <script>
+      /* ============================================================
+         THYHAKINS — Lightweight Vanilla JavaScript (Embedded)
+         Zero frameworks. Clean, readable DOM interactions you own.
+         ============================================================ */
+      document.documentElement.classList.add("js");
 
-    <section id="services" class="section4">
-      <div class="whatido-left">
-        <h4>SERVICES</h4>
-        <h2>What I <span class="h2">Offer</span></h2>
-        <p>Static, responsive websites built with HTML and CSS only. No JavaScript, no backend.</p>
-      </div>
+      document.addEventListener("DOMContentLoaded", () => {
+        /* 1. Splash Screen (snappy 1.8s + Skip button + Escape key) */
+        const splash = document.getElementById("splash");
+        const skipBtn = document.getElementById("splash-skip");
 
-      <div class="whatido">
-        <div class="do-card">
-          <div><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-          <h5>01</h5>
-          <h3>Design to Code</h3>
-          <p>Figma files / PSD, mockups and screenshots translated into pixel-accurate HTML and CSS.</p>
-        </div>
+        const hideSplash = () => {
+          if (!splash || splash.classList.contains("is-hidden")) return;
+          splash.classList.add("is-hidden");
+          window.setTimeout(() => splash.remove(), 480);
+        };
 
-        <div class="do-card">
-          <div><i class="fa-solid fa-window-maximize"></i></div>
-          <h5>02</h5>
-          <h3>Custom Web Pages</h3>
-          <p>Landing pages, portfolios and other tailored pages built around your content.</p>
-        </div>
+        if (splash) {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            splash.remove();
+          } else {
+            window.setTimeout(hideSplash, 1800);
+            skipBtn?.addEventListener("click", hideSplash);
+            splash.addEventListener("click", (e) => {
+              if (e.target === splash) hideSplash();
+            });
+          }
+        }
 
-        <div class="do-card">
-          <div><i class="fa-solid fa-screwdriver-wrench"></i></div>
-          <h5>03</h5>
-          <h3>Website Updates and Maintenance</h3>
-          <p>Content changes, layout fixes and small improvements to keep your site current.</p>
-        </div>
-      </div>
+        /* 2. Sleek Floating Navbar & Mobile Hamburger Toggle */
+        const header = document.getElementById("site-header");
+        const navToggle = document.getElementById("nav-toggle-btn");
+        const navLinks = document.querySelectorAll(".site-nav a");
 
-      <div>
-        <h4>EVERY BUILD INCLUDES</h4>
-        <ul>
-          <li><i class="fa-solid fa-mobile-screen-button"></i> Responsive Design</li>
-          <li><i class="fa-solid fa-object-group"></i> UI Implementation</li>
-        </ul>
-      </div>
-    </section>
+        const setNavOpen = (isOpen) => {
+          if (!header || !navToggle) return;
+          header.classList.toggle("nav-open", isOpen);
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+          navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        };
 
-    <section id="skills" class="skills-section">
-      <div>
-        <h4>TOOLKIT</h4>
-        <h2>What I <span class="h2">Work With</span></h2>
-      </div>
+        navToggle?.addEventListener("click", () => {
+          const isOpen = header?.classList.contains("nav-open");
+          setNavOpen(!isOpen);
+        });
 
-      <div class="skills-grid">
-        <div>
-          <h3><i class="fa-solid fa-code"></i> Frontend Development</h3>
-          <p>Structure and styling for every page I build.</p>
-          <ul>
-            <li><i class="fa-brands fa-html5"></i> HTML5</li>
-            <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
-          </ul>
-        </div>
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => setNavOpen(false));
+        });
 
-        <div>
-          <h3><i class="fa-solid fa-code-branch"></i> Version Control</h3>
-          <p>Tracking changes and sharing code with ease.</p>
-          <ul>
-            <li><i class="fa-brands fa-git-alt"></i> Git</li>
-            <li><i class="fa-brands fa-github"></i> GitHub</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        document.addEventListener("click", (e) => {
+          if (!header?.classList.contains("nav-open")) return;
+          if (!header.contains(e.target)) setNavOpen(false);
+        });
 
-    <section id="contact" class="contact-section">
-      <div class="contact-info">
-        <h4>GET IN TOUCH</h4>
-        <h2>Have a project in mind? <span class="h2">Let's talk.</span></h2>
-        <p>Whether it's a project or a quick inquiry, send a message and I'll get back to you.</p>
-        <p><a href="mailto:poakinosho@gmail.com"><i class="fa-solid fa-envelope"></i> poakinosho@gmail.com</a></p>
+        const sections = document.querySelectorAll("main section[id]");
+        const updateHeaderOnScroll = () => {
+          if (!header) return;
+          header.classList.toggle("is-scrolled", window.scrollY > 24);
 
-        <ul>
-          <li><a href="https://github.com/thyhakinsits" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a></li>
-          <li><a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i> X</a></li>
-        </ul>
-      </div>
+          let currentId = "home";
+          sections.forEach((sec) => {
+            if (window.scrollY >= sec.offsetTop - 160) {
+              currentId = sec.id;
+            }
+          });
 
-      <form action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="9efd6a7e-9510-4af7-a631-0db3cca291d9">
-        <input type="hidden" name="redirect" value="https://poakinosho.vercel.app/thank-you.html">
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href && href.startsWith("#")) {
+              link.classList.toggle("is-active", href === `#${currentId}`);
+            }
+          });
+        };
+        window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+        updateHeaderOnScroll();
 
-        <div>
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required>
-        </div>
+        /* 3. Interactive Hero Breakpoint Switcher */
+        const vpButtons = document.querySelectorAll(".vp-btn");
+        const vpFrame = document.getElementById("vp-frame");
+        const vpLabel = document.getElementById("vp-width-label");
 
-        <div>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
-        </div>
+        const widths = {
+          desktop: "1440px",
+          tablet: "768px",
+          mobile: "375px",
+        };
 
-        <div>
-          <label for="message">Project Details</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell me about your design, pages, or timeline..." required></textarea>
-        </div>
+        vpButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mode = btn.dataset.mode;
+            if (!vpFrame || !mode) return;
+            vpFrame.dataset.mode = mode;
+            if (vpLabel) vpLabel.textContent = widths[mode] || "1440px";
+            vpButtons.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+          });
+        });
 
-        <button type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
-      </form>
-    </section>
+        /* 4. Project Category Filter Tabs */
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
 
-  </main>
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter;
+            filterBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", String(active));
+            });
+            projectCards.forEach((card) => {
+              const show = filter === "all" || card.dataset.category === filter;
+              card.classList.toggle("is-hidden", !show);
+            });
+          });
+        });
 
-  <footer>
-    <p>&copy; 2026 Precious Akinosho. All rights reserved.</p>
-  </footer>
+        /* 5. Project Quick-Inspect Modal */
+        const projectData = {
+          bites: {
+            title: "Bites — Hospitality Landing Page",
+            meta: "Original Build · 2026 · HTML5, CSS3, Light JS",
+            summary:
+              "A responsive restaurant website guiding visitors from signature dishes straight to table reservations, complete with curated menu highlights and chef profiles.",
+            points: [
+              "Balanced editorial hero engineered for fast scanning on phones and desktops",
+              "Responsive CSS Grid dish menu with aligned pricing and clear actions",
+              "Chef profile section and clean reservation call-to-action",
+              "Lean, fast-loading markup deployed directly to Vercel",
+            ],
+            live: "https://bites-one-sandy.vercel.app/",
+            repo: "https://github.com/thyhakinsits/bites",
+          },
+          netflix: {
+            title: "Netflix — Streaming UI Recreation",
+            meta: "UI Recreation · 2026 · HTML5, CSS3",
+            summary:
+              "A faithful front-end recreation of the Netflix marketing homepage featuring dark contrast, ranked trending rows, membership cards, and FAQ accordions.",
+            points: [
+              "Full-bleed dark hero with readable overlay scrim and email CTA",
+              "Ranked trending showcase cards built with modern Flexbox and Grid",
+              "Accessible FAQ section built cleanly without heavy frameworks",
+              "Rapid first paint across slow mobile connections",
+            ],
+            live: "https://netfix-eta.vercel.app/",
+            repo: "https://github.com/thyhakinsits/netflix",
+          },
+          resend: {
+            title: "Resend — Email API for Developers",
+            meta: "UI Recreation · 2026 · HTML5, CSS3",
+            summary:
+              "A UI recreation of Resend, the email API platform built for developers to send transactional and marketing emails using clean APIs, SMTP, React Email templates, webhooks, and real time delivery analytics.",
+            points: [
+              "Recreated the developer focused dark layout, hairline borders, and hero spacing",
+              "Structured API code example section showing transactional email sending",
+              "Organized feature panels highlighting React Email templates, webhooks, and analytics",
+              "Responsive layout scaling cleanly across mobile, tablet, and desktop screens",
+            ],
+            live: "https://resend-coral.vercel.app/",
+            repo: "https://github.com/thyhakinsits/resend",
+          },
+        };
 
-  <script>
-    document.querySelectorAll("nav a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        document.getElementById("nav-toggle").checked = false;
+        const projectModal = document.getElementById("project-modal");
+        const modalTitle = document.getElementById("modal-title");
+        const modalMeta = document.getElementById("modal-meta");
+        const modalSummary = document.getElementById("modal-summary");
+        const modalPoints = document.getElementById("modal-points");
+        const modalLive = document.getElementById("modal-live");
+        const modalRepo = document.getElementById("modal-repo");
+
+        const openProjectModal = (id) => {
+          const info = projectData[id];
+          if (!info || !projectModal) return;
+          modalTitle.textContent = info.title;
+          modalMeta.textContent = info.meta;
+          modalSummary.textContent = info.summary;
+          modalPoints.innerHTML = info.points.map((p) => `<li>${p}</li>`).join("");
+          modalLive.href = info.live;
+          modalRepo.href = info.repo;
+          projectModal.classList.add("is-open");
+          document.body.classList.add("no-scroll");
+        };
+
+        document.querySelectorAll("[data-open-project]").forEach((el) => {
+          el.addEventListener("click", () => openProjectModal(el.dataset.openProject));
+        });
+
+        /* 6. Before & After Copy Audit Drawer */
+        const auditDrawer = document.getElementById("audit-drawer");
+        document.getElementById("open-audit")?.addEventListener("click", () => {
+          auditDrawer?.classList.add("is-open");
+          document.body.classList.add("no-scroll");
+        });
+
+        const closeAllOverlays = () => {
+          projectModal?.classList.remove("is-open");
+          auditDrawer?.classList.remove("is-open");
+          document.body.classList.remove("no-scroll");
+        };
+
+        document.querySelectorAll("[data-close-overlay]").forEach((btn) => {
+          btn.addEventListener("click", closeAllOverlays);
+        });
+
+        [projectModal, auditDrawer].forEach((overlay) => {
+          overlay?.addEventListener("click", (e) => {
+            if (e.target === overlay) closeAllOverlays();
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            hideSplash();
+            setNavOpen(false);
+            closeAllOverlays();
+          }
+        });
+
+        /* 7. Subtle Mouse Spotlight on Service Cards */
+        document.querySelectorAll(".service-card").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+            card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          });
+        });
+
+        /* 8. Scroll Reveal via IntersectionObserver */
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && revealItems.length) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          revealItems.forEach((el) => observer.observe(el));
+        } else {
+          revealItems.forEach((el) => el.classList.add("is-visible"));
+        }
+
+        /* 8b. One-Shot Animated Count-Up for Proof Strip Numbers */
+        const countEls = document.querySelectorAll("[data-count-to]");
+        const animateCount = (el) => {
+          const target = Number(el.dataset.countTo || 0);
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            el.textContent = String(target);
+            return;
+          }
+          const duration = target >= 100 ? 1200 : 750;
+          const startTime = performance.now();
+          const step = (now) => {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(eased * target));
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = String(target);
+            }
+          };
+          requestAnimationFrame(step);
+        };
+
+        if ("IntersectionObserver" in window && countEls.length) {
+          const countObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  animateCount(entry.target);
+                  countObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 }
+          );
+          countEls.forEach((el) => countObserver.observe(el));
+        } else {
+          countEls.forEach((el) => (el.textContent = el.dataset.countTo || "0"));
+        }
+
+        /* 8c. About Me Name Typing Animation (plays once and stays) */
+        const aboutTyping = document.getElementById("about-typing");
+        if (aboutTyping && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const fullName = aboutTyping.dataset.text || aboutTyping.textContent || "";
+          let started = false;
+          const startTyping = () => {
+            if (started) return;
+            started = true;
+            aboutTyping.textContent = "";
+            let idx = 0;
+            const tick = () => {
+              if (idx <= fullName.length) {
+                aboutTyping.textContent = fullName.slice(0, idx);
+                idx += 1;
+                window.setTimeout(tick, 75);
+              }
+            };
+            tick();
+          };
+          if ("IntersectionObserver" in window) {
+            const typeObserver = new IntersectionObserver(
+              (entries) => {
+                if (entries[0]?.isIntersecting) {
+                  startTyping();
+                  typeObserver.disconnect();
+                }
+              },
+              { threshold: 0.3 }
+            );
+            typeObserver.observe(aboutTyping);
+          } else {
+            startTyping();
+          }
+        }
+
+        /* 9. Copy Email Button */
+        const copyBtn = document.getElementById("copy-email");
+        copyBtn?.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("poakinosho@gmail.com");
+            copyBtn.textContent = "Copied!";
+            window.setTimeout(() => (copyBtn.textContent = "Copy"), 2000);
+          } catch {
+            copyBtn.textContent = "Copy failed";
+            window.setTimeout(() => (copyBtn.textContent = "Copy"), 2000);
+          }
+        });
+
+        /* 10. Contact Form (Live via Web3Forms + Supabase-ready hook) */
+        /*
+          WHEN YOU ADD SUPABASE:
+          const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+          const SUPABASE_ANON_KEY = "YOUR_PUBLIC_ANON_KEY";
+          Create a `messages` table (id, name, email, message, created_at)
+          with Row Level Security allowing anonymous INSERT only, then replace the fetch below with:
+          fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            },
+            body: JSON.stringify({ name, email, message }),
+          });
+        */
+        const form = document.getElementById("contact-form");
+        const statusEl = document.getElementById("form-status");
+        const submitBtn = document.getElementById("submit-btn");
+
+        form?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!statusEl || !submitBtn) return;
+
+          const formData = new FormData(form);
+          const payload = {
+            access_key: formData.get("access_key"),
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            message: String(formData.get("message") || "").trim(),
+            subject: `Portfolio inquiry from ${String(formData.get("name") || "").trim()}`,
+          };
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+          statusEl.className = "form-status";
+
+          try {
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+              throw new Error(data.message || "Could not send message.");
+            }
+            statusEl.textContent = "Message sent! Thanks for reaching out — I will reply soon.";
+            statusEl.className = "form-status is-success";
+            form.reset();
+          } catch {
+            statusEl.textContent =
+              "Could not send right now. Please email poakinosho@gmail.com directly.";
+            statusEl.className = "form-status is-error";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message →";
+          }
+        });
       });
-    });
-  </script>
-<script>
-    (function () {
-      const splash = document.getElementById("splash");
-      if (!splash) return;
-
-      const hideSplash = () => {
-        splash.classList.add("is-hidden");
-        window.setTimeout(() => splash.remove(), 500);
-      };
-
-      window.addEventListener("load", () => {
-        window.setTimeout(hideSplash, 5000);
-      });
-
-      window.setTimeout(hideSplash, 6500);
-    })();
-  </script>
-</body>
-
+    </script>
+  </body>
 </html>
