@@ -8,17 +8,30 @@ document.documentElement.classList.add("js");
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Splash screen auto dismiss after 1.8 seconds
     const splash = document.getElementById("splash");
+    const unlockSplashScroll = () => {
+        document.documentElement.classList.remove("splash-active");
+        document.body.classList.remove("splash-active");
+    };
     const hideSplash = () => {
+        unlockSplashScroll();
         if (!splash || splash.classList.contains("is-hidden")) return;
         splash.classList.add("is-hidden");
-        window.setTimeout(() => splash.remove(), 480);
+        window.setTimeout(() => {
+            if (splash.parentNode) splash.remove();
+        }, 480);
     };
 
     if (splash) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            unlockSplashScroll();
             splash.remove();
         } else {
+            document.documentElement.classList.add("splash-active");
+            document.body.classList.add("splash-active");
             window.setTimeout(hideSplash, 1800);
+            window.addEventListener("load", () => {
+                window.setTimeout(hideSplash, 1800);
+            }, { once: true });
         }
     }
 
@@ -34,16 +47,18 @@ document.addEventListener("DOMContentLoaded", () => {
         navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     };
 
-    navToggle ? .addEventListener("click", () => {
-        setNavOpen(!header ? .classList.contains("nav-open"));
-    });
+    if (navToggle) {
+        navToggle.addEventListener("click", () => {
+            setNavOpen(!(header && header.classList.contains("nav-open")));
+        });
+    }
 
     navLinks.forEach((link) => {
         link.addEventListener("click", () => setNavOpen(false));
     });
 
     document.addEventListener("click", (e) => {
-        if (header ? .classList.contains("nav-open") && !header.contains(e.target)) {
+        if (header && header.classList.contains("nav-open") && !header.contains(e.target)) {
             setNavOpen(false);
         }
     });
@@ -175,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalRepo = document.getElementById("modal-repo");
 
     const closeModal = () => {
-        projectModal ? .classList.remove("is-open");
+        if (projectModal) projectModal.classList.remove("is-open");
         document.body.classList.remove("no-scroll");
     };
 
@@ -200,9 +215,11 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", closeModal);
     });
 
-    projectModal ? .addEventListener("click", (e) => {
-        if (e.target === projectModal) closeModal();
-    });
+    if (projectModal) {
+        projectModal.addEventListener("click", (e) => {
+            if (e.target === projectModal) closeModal();
+        });
+    }
 
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -299,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if ("IntersectionObserver" in window) {
             const typeObserver = new IntersectionObserver(
                 (entries) => {
-                    if (entries[0] ? .isIntersecting) {
+                    if (entries[0] && entries[0].isIntersecting) {
                         startTyping();
                         typeObserver.disconnect();
                     }
@@ -313,64 +330,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 11. Copy email address button
     const copyBtn = document.getElementById("copy-email");
-    copyBtn ? .addEventListener("click", async() => {
-        try {
-            await navigator.clipboard.writeText("poakinosho@gmail.com");
-            copyBtn.textContent = "Copied!";
-        } catch {
-            copyBtn.textContent = "Copy failed";
-        }
-        window.setTimeout(() => {
-            copyBtn.textContent = "Copy";
-        }, 2000);
-    });
+    if (copyBtn) {
+        copyBtn.addEventListener("click", async() => {
+            try {
+                await navigator.clipboard.writeText("poakinosho@gmail.com");
+                copyBtn.textContent = "Copied!";
+            } catch {
+                copyBtn.textContent = "Copy failed";
+            }
+            window.setTimeout(() => {
+                copyBtn.textContent = "Copy";
+            }, 2000);
+        });
+    }
 
     // 12. Contact form submission using existing Web3Forms endpoint
     const form = document.getElementById("contact-form");
     const statusEl = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
 
-    form ? .addEventListener("submit", async(e) => {
-        e.preventDefault();
-        if (!statusEl || !submitBtn) return;
+    if (form) {
+        form.addEventListener("submit", async(e) => {
+            e.preventDefault();
+            if (!statusEl || !submitBtn) return;
 
-        const formData = new FormData(form);
-        const senderName = String(formData.get("name") || "").trim();
-        const payload = {
-            access_key: formData.get("access_key"),
-            name: senderName,
-            email: String(formData.get("email") || "").trim(),
-            message: String(formData.get("message") || "").trim(),
-            subject: `Portfolio inquiry from ${senderName}`,
-        };
+            const formData = new FormData(form);
+            const senderName = String(formData.get("name") || "").trim();
+            const payload = {
+                access_key: formData.get("access_key"),
+                name: senderName,
+                email: String(formData.get("email") || "").trim(),
+                message: String(formData.get("message") || "").trim(),
+                subject: `Portfolio inquiry from ${senderName}`,
+            };
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        statusEl.className = "form-status";
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            statusEl.className = "form-status";
 
-        try {
-            const res = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify(payload),
-            });
-            const data = await res.json();
-            if (!res.ok || !data.success) {
-                throw new Error(data.message || "Could not send message.");
+            try {
+                const res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                    },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || "Could not send message.");
+                }
+                statusEl.textContent = "Message sent! Thanks for reaching out, I will reply soon.";
+                statusEl.className = "form-status is-success";
+                form.reset();
+            } catch {
+                statusEl.textContent =
+                    "Could not send right now. Please email poakinosho@gmail.com directly.";
+                statusEl.className = "form-status is-error";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Send Message →";
             }
-            statusEl.textContent = "Message sent! Thanks for reaching out, I will reply soon.";
-            statusEl.className = "form-status is-success";
-            form.reset();
-        } catch {
-            statusEl.textContent =
-                "Could not send right now. Please email poakinosho@gmail.com directly.";
-            statusEl.className = "form-status is-error";
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Send Message →";
-        }
-    });
+        });
+    }
 });

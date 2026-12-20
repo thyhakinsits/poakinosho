@@ -41,8 +41,11 @@ body {
     line-height: 1.6;
 }
 
-body.no-scroll {
+body.no-scroll,
+html.splash-active,
+body.splash-active {
     overflow: hidden;
+    overscroll-behavior: none;
 }
 
 section {
@@ -187,7 +190,10 @@ textarea:focus-visible {
     display: grid;
     place-items: center;
     color: #ffffff;
+    touch-action: none;
+    overscroll-behavior: none;
     transition: opacity 0.45s ease, visibility 0.45s ease;
+    animation: splash-auto-hide 0.45s ease 2.4s forwards;
 }
 
 .splash.is-hidden {
@@ -270,6 +276,14 @@ textarea:focus-visible {
     }
     to {
         transform: scaleX(1);
+    }
+}
+
+@keyframes splash-auto-hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
     }
 }
 
@@ -2282,6 +2296,9 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+    .splash {
+        display: none;
     }
     .marquee-track {
         animation: none;
