@@ -272,7 +272,7 @@
                 <div class="about-copy reveal">
                     <div class="about-heading">
                         <h2>About Me</h2>
-                        <span class="avail">Available for work</span>
+                        <span class="avail"><i class="avail-dot" aria-hidden="true"></i>Available for work and collaboration</span>
                     </div>
 
                     <h3>
@@ -301,7 +301,7 @@
                 <div>
                     <p class="kicker">Featured Work</p>
                     <h2>Selected projects &amp; <span class="highlight">UI rebuilds</span></h2>
-                    <p>Frontend builds demonstrating layout precision, contrast discipline, and responsive CSS. Select Details on any card to expand what was built.</p>
+                    <p>Frontend builds demonstrating layout precision, contrast discipline, and responsive CSS. Select Details on any card to view what was built.</p>
                 </div>
 
                 <div class="filter-tabs" role="tablist" aria-label="Filter projects">
@@ -350,17 +350,7 @@
                         <div class="project-links">
                             <a href="https://bites-one-sandy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
                             <a href="https://github.com/thyhakinsits/bites" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
-                            <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-bites">Details</button>
-                        </div>
-
-                        <div id="details-bites" class="project-details" hidden>
-                            <p>Built purely with semantic HTML5 and modern CSS3 for quick scanning across phones, tablets, and desktops.</p>
-                            <ul>
-                                <li>Editorial hero with clear dining and reservation actions</li>
-                                <li>Responsive menu showcase highlighting popular dishes and prices</li>
-                                <li>Chef profiles paired with a table booking section</li>
-                                <li>Deployed live on Vercel with clean source code on GitHub</li>
-                            </ul>
+                            <button type="button" class="details-btn" data-open-project="bites">Details</button>
                         </div>
                     </div>
                 </article>
@@ -403,17 +393,7 @@
                         <div class="project-links">
                             <a href="https://netfix-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
                             <a href="https://github.com/thyhakinsits/netflix" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
-                            <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-netflix">Details</button>
-                        </div>
-
-                        <div id="details-netflix" class="project-details" hidden>
-                            <p>A focused UI recreation emphasizing dark contrast, clear hierarchy, and responsive layout patterns built purely with HTML5 and CSS3.</p>
-                            <ul>
-                                <li>Full width dark hero with readable overlay and email call to action</li>
-                                <li>Ranked trending showcase cards arranged with Flexbox and Grid</li>
-                                <li>Membership benefits grid and accessible FAQ layout</li>
-                                <li>Fast loading static markup tuned for every screen size</li>
-                            </ul>
+                            <button type="button" class="details-btn" data-open-project="netflix">Details</button>
                         </div>
                     </div>
                 </article>
@@ -441,17 +421,7 @@
                         <div class="project-links">
                             <a href="https://resend-coral.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
                             <a href="https://github.com/thyhakinsits/resend" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
-                            <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-resend">Details</button>
-                        </div>
-
-                        <div id="details-resend" class="project-details" hidden>
-                            <p>Built purely with HTML5 and CSS3 to study Resend&apos;s dark developer aesthetic, subtle borders, and spacing rhythm.</p>
-                            <ul>
-                                <li>Clean hero layout introducing the email API for developers</li>
-                                <li>API code showcase highlighting transactional email sending</li>
-                                <li>Feature sections for React Email templates, webhooks, and analytics</li>
-                                <li>Responsive display across desktop, tablet, and mobile viewports</li>
-                            </ul>
+                            <button type="button" class="details-btn" data-open-project="resend">Details</button>
                         </div>
                     </div>
                 </article>
@@ -543,7 +513,7 @@
 
             <div class="toolkit-grid">
                 <article class="toolkit-card reveal">
-                    <h3>Frontend</h3>
+                    <h3>Frontend and Backend</h3>
                     <p>Structure, responsive layout, smooth interactions, and backend support.</p>
                     <ul class="tech-list">
                         <li>
@@ -649,7 +619,7 @@
     <footer>
         <div>
             <strong>THYHAKINS<span>.</span></strong>
-            <p>&copy; 2026 Designed and Built by Precious O. Akinosho. </p>
+            <p>&copy; 2026 Designed and Built by Precious O. Akinosho.</p>
         </div>
         <nav aria-label="Footer navigation">
             <a href="#home">Home</a>
@@ -657,6 +627,24 @@
             <a href="#services">Services</a>
         </nav>
     </footer>
+
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-panel">
+            <div class="modal-head">
+                <span id="modal-meta"></span>
+                <button id="modal-close" type="button" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3 id="modal-title"></h3>
+                <p id="modal-summary"></p>
+                <ul id="modal-points"></ul>
+                <div class="modal-actions">
+                    <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site ↗</a>
+                    <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>

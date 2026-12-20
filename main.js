@@ -156,19 +156,98 @@ function runPortfolio() {
         });
     });
 
-    // 6. Project details expand and collapse inside each project card
-    const detailButtons = document.querySelectorAll(".details-btn");
-    detailButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const panelId = btn.getAttribute("aria-controls");
-            const panel = panelId ? document.getElementById(panelId) : null;
-            if (!panel) return;
+    // 6. Project details modal popup (close button, backdrop click, Escape key)
+    const projectData = {
+        bites: {
+            title: "Bites: Restaurant Landing Page",
+            meta: "Original Build · 2026 · HTML5, CSS3",
+            summary: "A responsive restaurant landing page built purely with semantic HTML5 and modern CSS3, showcasing popular dishes, menu highlights, chef profiles, and table reservations.",
+            points: [
+                "Editorial hero with clear dining and reservation actions",
+                "Responsive menu showcase highlighting popular dishes and prices",
+                "Chef profiles paired with a table booking section",
+                "Deployed live on Vercel with clean source code on GitHub",
+            ],
+            live: "https://bites-one-sandy.vercel.app/",
+            repo: "https://github.com/thyhakinsits/bites",
+        },
+        netflix: {
+            title: "Netflix: Streaming UI Recreation",
+            meta: "UI Recreation · 2026 · HTML5, CSS3",
+            summary: "A focused UI recreation emphasizing dark contrast, clear hierarchy, and responsive layout patterns built purely with HTML5 and CSS3.",
+            points: [
+                "Full width dark hero with readable overlay and email call to action",
+                "Ranked trending showcase cards arranged with Flexbox and Grid",
+                "Membership benefits grid and accessible FAQ layout",
+                "Fast loading static markup tuned for every screen size",
+            ],
+            live: "https://netfix-eta.vercel.app/",
+            repo: "https://github.com/thyhakinsits/netflix",
+        },
+        resend: {
+            title: "Resend: Email API for Developers",
+            meta: "UI Recreation · 2026 · HTML5, CSS3",
+            summary: "A UI recreation of Resend, the email API platform built for developers to send transactional and marketing emails using clean APIs, React Email templates, webhooks, and analytics.",
+            points: [
+                "Clean hero layout introducing the email API for developers",
+                "API code showcase highlighting transactional email sending",
+                "Feature sections for React Email templates, webhooks, and analytics",
+                "Responsive display across desktop, tablet, and mobile viewports",
+            ],
+            live: "https://resend-coral.vercel.app/",
+            repo: "https://github.com/thyhakinsits/resend",
+        },
+    };
 
-            const isOpen = btn.getAttribute("aria-expanded") === "true";
-            btn.setAttribute("aria-expanded", String(!isOpen));
-            btn.textContent = isOpen ? "Details" : "Hide Details";
-            panel.hidden = isOpen;
+    const modal = document.getElementById("project-modal");
+    const modalClose = document.getElementById("modal-close");
+    const modalMeta = document.getElementById("modal-meta");
+    const modalTitle = document.getElementById("modal-title");
+    const modalSummary = document.getElementById("modal-summary");
+    const modalPoints = document.getElementById("modal-points");
+    const modalLive = document.getElementById("modal-live");
+    const modalRepo = document.getElementById("modal-repo");
+
+    const closeModal = () => {
+        if (!modal) return;
+        modal.hidden = true;
+        document.body.classList.remove("modal-open");
+    };
+
+    const openModal = (id) => {
+        const info = projectData[id];
+        if (!info || !modal) return;
+        if (modalMeta) modalMeta.textContent = info.meta;
+        if (modalTitle) modalTitle.textContent = info.title;
+        if (modalSummary) modalSummary.textContent = info.summary;
+        if (modalPoints) {
+            modalPoints.innerHTML = info.points.map((item) => `<li>${item}</li>`).join("");
+        }
+        if (modalLive) modalLive.href = info.live;
+        if (modalRepo) modalRepo.href = info.repo;
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+        if (modalClose) modalClose.focus();
+    };
+
+    document.querySelectorAll("[data-open-project]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.openProject));
+    });
+
+    if (modalClose) {
+        modalClose.addEventListener("click", closeModal);
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
         });
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.hidden) {
+            closeModal();
+        }
     });
 
     // 7. Pointer glow effect on service cards
@@ -209,12 +288,9 @@ function runPortfolio() {
         revealItems.forEach((el) => el.classList.add("is-visible"));
     }
 
-    // 9. Total builds and screen coverage count up animation
+    // 9. Continuous looping count up animation for hero stats
     const countEls = document.querySelectorAll("[data-count-to]");
-    const animateCount = (el) => {
-        if (el.dataset.counted === "true") return;
-        el.dataset.counted = "true";
-
+    const runCountCycle = (el) => {
         const target = Number(el.dataset.countTo || 0);
         if (prefersReducedMotion) {
             el.textContent = String(target);
@@ -222,7 +298,9 @@ function runPortfolio() {
         }
 
         const duration = target >= 100 ? 1200 : 750;
+        const pauseMs = 1600;
         const startTime = performance.now();
+
         const step = (now) => {
             const progress = Math.min((now - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
@@ -231,27 +309,14 @@ function runPortfolio() {
                 requestAnimationFrame(step);
             } else {
                 el.textContent = String(target);
+                window.setTimeout(() => runCountCycle(el), pauseMs);
             }
         };
         requestAnimationFrame(step);
     };
 
     whenSplashDone(() => {
-        if ("IntersectionObserver" in window && countEls.length) {
-            const countObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            animateCount(entry.target);
-                            countObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1 }
-            );
-            countEls.forEach((el) => countObserver.observe(el));
-        } else {
-            countEls.forEach((el) => animateCount(el));
-        }
+        countEls.forEach((el) => runCountCycle(el));
     });
 
     // 10. Typewriter animation for name inside About Me
